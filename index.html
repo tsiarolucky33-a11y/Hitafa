@@ -1,2676 +1,611 @@
 <!DOCTYPE html>
-<html lang="mg" class="dark">
+<html lang="mg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HITAFA - Tambajotra Sosialy Malagasy</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* --- BASE & RESET STYLES --- */
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #070b14;
-            color: #e2e8f0;
-            min-height: 100vh;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0d1424;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00f0ff;
-        }
-
-        /* --- COLOR & SURFACE UTILITIES --- */
-        .bg-dark-950 { background-color: #070b14; }
-        .bg-dark-900 { background-color: #0d1424; }
-        .bg-dark-800 { background-color: #141e33; }
-        .bg-dark-700 { background-color: #1e2d4a; }
-
-        .text-white { color: #ffffff; }
-        .text-slate-100 { color: #f1f5f9; }
-        .text-slate-200 { color: #e2e8f0; }
-        .text-slate-300 { color: #cbd5e1; }
-        .text-slate-400 { color: #94a3b8; }
-        .text-slate-500 { color: #64748b; }
-        .text-dark-950 { color: #070b14; }
-
-        .text-cyan-300 { color: #67e8f9; }
-        .text-cyan-400 { color: #00f0ff; }
-        .text-blue-400 { color: #60a5fa; }
-        .text-emerald-300 { color: #6ee7b7; }
-        .text-emerald-400 { color: #34d399; }
-        .text-amber-200 { color: #fde68a; }
-        .text-amber-300 { color: #fcd34d; }
-        .text-amber-400 { color: #fbbf24; }
-        .text-rose-300 { color: #fda4af; }
-        .text-rose-400 { color: #fb7185; }
-        .text-purple-400 { color: #c084fc; }
-
-        .bg-cyan-400 { background-color: #00f0ff; }
-        .bg-cyan-500 { background-color: #06b6d4; }
-        .bg-cyan-500\/10 { background-color: rgba(6, 182, 212, 0.1); }
-        .bg-cyan-500\/15 { background-color: rgba(6, 182, 212, 0.15); }
-        .bg-cyan-500\/20 { background-color: rgba(6, 182, 212, 0.2); }
-        .bg-blue-500\/15 { background-color: rgba(59, 130, 246, 0.15); }
-        .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2); }
-        .bg-emerald-400 { background-color: #34d399; }
-        .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
-        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
-        .bg-amber-400 { background-color: #fbbf24; }
-        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
-        .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
-        .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
-        .bg-amber-500\/25 { background-color: rgba(245, 158, 11, 0.25); }
-        .bg-rose-500 { background-color: #f43f5e; }
-        .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
-        .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
-        .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.15); }
-        .bg-slate-700\/70 { background-color: rgba(51, 65, 85, 0.7); }
-
-        /* --- BORDERS & SHADOWS --- */
-        .border { border-width: 1px; border-style: solid; border-color: #1e293b; }
-        .border-2 { border-width: 2px; border-style: solid; border-color: #1e293b; }
-        .border-t { border-top-width: 1px; border-top-style: solid; border-top-color: #1e293b; }
-        .border-b { border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #1e293b; }
-        .border-slate-600 { border-color: #475569; }
-        .border-slate-700 { border-color: #334155; }
-        .border-slate-700\/60 { border-color: rgba(51, 65, 85, 0.6); }
-        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
-        .border-slate-800 { border-color: #1e293b; }
-        .border-slate-800\/50 { border-color: rgba(30, 41, 59, 0.5); }
-        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
-        .border-cyan-400 { border-color: #00f0ff; }
-        .border-cyan-400\/40 { border-color: rgba(0, 240, 255, 0.4); }
-        .border-cyan-500\/20 { border-color: rgba(6, 182, 212, 0.2); }
-        .border-cyan-500\/30 { border-color: rgba(6, 182, 212, 0.3); }
-        .border-amber-400 { border-color: #fbbf24; }
-        .border-amber-400\/40 { border-color: rgba(251, 191, 36, 0.4); }
-        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
-        .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
-        .border-rose-400\/40 { border-color: rgba(251, 113, 133, 0.4); }
-        .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.3); }
-        .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
-        .border-dark-900 { border-color: #0d1424; }
-
-        .shadow-lg { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); }
-        .shadow-xl { box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.65); }
-        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); }
-        .shadow-neon-cyan {
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.35), 0 0 30px rgba(59, 130, 246, 0.18);
-        }
-
-        /* --- GRADIENTS --- */
-        .hitafa-logo-gradient {
-            background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 55%, #8b5cf6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .bg-gradient-brand {
-            background-image: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
-        }
-        .bg-gradient-brand-hover:hover {
-            background-image: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
-        }
-        .bg-gradient-admin {
-            background-image: linear-gradient(135deg, #fbbf24 0%, #00f0ff 100%);
-        }
-        .bg-gradient-admin-hover:hover {
-            background-image: linear-gradient(135deg, #fcd34d 0%, #67e8f9 100%);
-        }
-        .bg-gradient-header {
-            background-image: linear-gradient(90deg, #0d1424 0%, #141e33 50%, #0d1424 100%);
-        }
-
-        /* Post Mood Background Gradients */
-        .post-bg-none { background: transparent; }
-        .post-bg-ocean {
-            background: linear-gradient(135deg, #0284c7 0%, #1e1b4b 100%);
-            padding: 2rem 1.5rem;
-            border-radius: 0.75rem;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-        .post-bg-sunset {
-            background: linear-gradient(135deg, #f97316 0%, #db2777 55%, #4c1d95 100%);
-            padding: 2rem 1.5rem;
-            border-radius: 0.75rem;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-        .post-bg-forest {
-            background: linear-gradient(135deg, #059669 0%, #0f766e 50%, #064e3b 100%);
-            padding: 2rem 1.5rem;
-            border-radius: 0.75rem;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-        .post-bg-neon {
-            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 55%, #ec4899 100%);
-            padding: 2rem 1.5rem;
-            border-radius: 0.75rem;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        /* --- LAYOUT & SPACING UTILITIES --- */
-        .w-full { width: 100%; }
-        .h-full { height: 100%; }
-        .h-auto { height: auto; }
-        .min-h-screen { min-height: 100vh; }
-        .max-w-full { max-width: 100%; }
-        .max-w-md { max-width: 28rem; }
-        .max-w-lg { max-width: 32rem; }
-        .max-w-xl { max-width: 36rem; }
-        .max-w-2xl { max-width: 42rem; }
-        .max-w-\[1440px\] { max-width: 1440px; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-
-        .w-7 { width: 1.75rem; } .h-7 { height: 1.75rem; }
-        .w-8 { width: 2rem; } .h-8 { height: 2rem; }
-        .w-9 { width: 2.25rem; } .h-9 { height: 2.25rem; }
-        .w-10 { width: 2.5rem; } .h-10 { height: 2.5rem; }
-        .w-11 { width: 2.75rem; } .h-11 { height: 2.75rem; }
-        .w-12 { width: 3rem; } .h-12 { height: 3rem; }
-        .w-14 { width: 3.5rem; } .h-14 { height: 3.5rem; }
-        .w-16 { width: 4rem; } .h-16 { height: 4rem; }
-        .w-24 { width: 6rem; } .h-24 { height: 6rem; }
-        .h-0\.5 { height: 2px; }
-        .h-1\.5 { height: 6px; }
-        .h-32 { height: 8rem; }
-        .h-44 { height: 11rem; }
-        .h-48 { height: 12rem; }
-        .h-64 { height: 16rem; }
-        .max-h-72 { max-height: 18rem; }
-        .max-h-96 { max-height: 24rem; }
-
-        .p-1\.5 { padding: 0.375rem; }
-        .p-2 { padding: 0.5rem; }
-        .p-2\.5 { padding: 0.625rem; }
-        .p-3 { padding: 0.75rem; }
-        .p-3\.5 { padding: 0.875rem; }
-        .p-4 { padding: 1rem; }
-        .p-5 { padding: 1.25rem; }
-        .p-6 { padding: 1.5rem; }
-        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
-        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-        .px-4 { padding-left: 1rem; padding-right: 1rem; }
-        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-        .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-        .pt-1 { padding-top: 0.25rem; }
-        .pt-2 { padding-top: 0.5rem; }
-        .pt-3 { padding-top: 0.75rem; }
-        .pb-20 { padding-bottom: 5rem; }
-        .pl-9 { padding-left: 2.25rem; }
-        .pl-10 { padding-left: 2.5rem; }
-        .pr-1 { padding-right: 0.25rem; }
-        .pr-3 { padding-right: 0.75rem; }
-        .pr-4 { padding-right: 1rem; }
-        .pr-8 { padding-right: 2rem; }
-
-        .m-0 { margin: 0; }
-        .mt-0\.5 { margin-top: 0.125rem; }
-        .mt-1 { margin-top: 0.25rem; }
-        .mt-1\.5 { margin-top: 0.375rem; }
-        .mt-2 { margin-top: 0.5rem; }
-        .mt-3 { margin-top: 0.75rem; }
-        .mt-4 { margin-top: 1rem; }
-        .mb-1 { margin-bottom: 0.25rem; }
-        .mb-1\.5 { margin-bottom: 0.375rem; }
-        .mb-2 { margin-bottom: 0.5rem; }
-        .mb-3 { margin-bottom: 0.75rem; }
-        .mb-4 { margin-bottom: 1rem; }
-        .mb-5 { margin-bottom: 1.25rem; }
-        .ml-1 { margin-left: 0.25rem; }
-
-        .space-y-1 > * + * { margin-top: 0.25rem; }
-        .space-y-1\.5 > * + * { margin-top: 0.375rem; }
-        .space-y-2 > * + * { margin-top: 0.5rem; }
-        .space-y-2\.5 > * + * { margin-top: 0.625rem; }
-        .space-y-3 > * + * { margin-top: 0.75rem; }
-        .space-y-4 > * + * { margin-top: 1rem; }
-        .space-y-5 > * + * { margin-top: 1.25rem; }
-        .space-x-3 > * + * { margin-left: 0.75rem; }
-
-        .gap-1 { gap: 0.25rem; }
-        .gap-1\.5 { gap: 0.375rem; }
-        .gap-2 { gap: 0.5rem; }
-        .gap-2\.5 { gap: 0.625rem; }
-        .gap-3 { gap: 0.75rem; }
-        .gap-3\.5 { gap: 0.875rem; }
-        .gap-4 { gap: 1rem; }
-        .gap-5 { gap: 1.25rem; }
-
-        /* --- FLEX & GRID --- */
-        .flex { display: flex; }
-        .inline-flex { display: inline-flex; }
-        .grid { display: grid; }
-        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .flex-1 { flex: 1 1 0%; }
-        .flex-col { flex-direction: column; }
-        .flex-wrap { flex-wrap: wrap; }
-        .shrink-0 { flex-shrink: 0; }
-        .items-center { align-items: center; }
-        .items-end { align-items: flex-end; }
-        .items-start { align-items: flex-start; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
-        .justify-end { justify-content: flex-end; }
-        .self-start { align-self: flex-start; }
-
-        /* --- POSITION, OVERFLOW, ROUNDED, TYPOGRAPHY --- */
-        .relative { position: relative; }
-        .fixed { position: fixed; }
-        .sticky { position: sticky; }
-        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
-        .top-0 { top: 0; }
-        .top-16 { top: 4rem; }
-        .bottom-0 { bottom: 0; }
-        .bottom-4 { bottom: 1rem; }
-        .right-0 { right: 0; }
-        .right-3 { right: 0.75rem; }
-        .right-4 { right: 1rem; }
-        .left-3 { left: 0.75rem; }
-        .left-3\.5 { left: 0.875rem; }
-        .-top-1\.5 { top: -0.375rem; }
-        .-right-2 { right: -0.5rem; }
-        .top-1\/2 { top: 50%; }
-        .-translate-y-1\/2 { transform: translateY(-50%); }
-
-        .z-20 { z-index: 20; }
-        .z-30 { z-index: 30; }
-        .z-40 { z-index: 40; }
-        .z-50 { z-index: 50; }
-        .z-\[60\] { z-index: 60; }
-        .z-\[70\] { z-index: 70; }
-        .z-\[80\] { z-index: 80; }
-
-        .overflow-hidden { overflow: hidden; }
-        .overflow-x-auto { overflow-x: auto; }
-        .overflow-y-auto { overflow-y: auto; }
-        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .whitespace-pre-line { white-space: pre-line; }
-
-        .rounded-lg { border-radius: 0.5rem; }
-        .rounded-xl { border-radius: 0.75rem; }
-        .rounded-2xl { border-radius: 1rem; }
-        .rounded-full { border-radius: 9999px; }
-
-        .text-\[10px\] { font-size: 10px; line-height: 14px; }
-        .text-\[11px\] { font-size: 11px; line-height: 15px; }
-        .text-xs { font-size: 0.75rem; line-height: 1rem; }
-        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-        .text-base { font-size: 1rem; line-height: 1.5rem; }
-        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-
-        .font-medium { font-weight: 500; }
-        .font-semibold { font-weight: 600; }
-        .font-bold { font-weight: 700; }
-        .font-extrabold { font-weight: 800; }
-        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-        .font-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-        .uppercase { text-transform: uppercase; }
-        .tracking-wider { letter-spacing: 0.05em; }
-        .text-center { text-align: center; }
-
-        .object-cover { object-fit: cover; }
-        .min-w-0 { min-width: 0; }
-        .cursor-pointer { cursor: pointer; }
-        .outline-none { outline: none; }
-        .resize-none { resize: none; }
-        .transition { transition: all 0.2s ease; }
-
-        .hover\:text-white:hover { color: #ffffff; }
-        .hover\:text-cyan-400:hover { color: #00f0ff; }
-        .hover\:text-cyan-300:hover { color: #67e8f9; }
-        .hover\:text-amber-200:hover { color: #fde68a; }
-        .hover\:text-rose-300:hover { color: #fda4af; }
-        .hover\:text-rose-400:hover { color: #fb7185; }
-        .hover\:text-slate-100:hover { color: #f1f5f9; }
-        .hover\:text-slate-200:hover { color: #e2e8f0; }
-        .hover\:text-dark-950:hover { color: #070b14; }
-        .hover\:bg-dark-800:hover { background-color: #141e33; }
-        .hover\:bg-dark-800\/70:hover { background-color: rgba(20, 30, 51, 0.7); }
-        .hover\:bg-dark-700:hover { background-color: #1e2d4a; }
-        .hover\:bg-cyan-500:hover { background-color: #06b6d4; }
-        .hover\:bg-cyan-500\/20:hover { background-color: rgba(6, 182, 212, 0.2); }
-        .hover\:bg-amber-500\/15:hover { background-color: rgba(245, 158, 11, 0.15); }
-        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
-        .hover\:bg-amber-500\/25:hover { background-color: rgba(245, 158, 11, 0.25); }
-        .hover\:bg-rose-500\/15:hover { background-color: rgba(244, 63, 94, 0.15); }
-        .hover\:bg-rose-500\/20:hover { background-color: rgba(244, 63, 94, 0.2); }
-        .hover\:border-cyan-400:hover { border-color: #00f0ff; }
-        .hover\:border-rose-400\/40:hover { border-color: rgba(251, 113, 133, 0.4); }
-
-        .focus\:border-cyan-400:focus { border-color: #00f0ff; }
-        .focus\:border-amber-400:focus { border-color: #fbbf24; }
-        .focus\:ring-1:focus { box-shadow: 0 0 0 1px #00f0ff; }
-        .focus\:ring-cyan-400:focus { box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.35); }
-
-        .ring-2 { box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.45); }
-        .ring-cyan-400 { box-shadow: 0 0 0 2px #00f0ff; }
-        .ring-cyan-500\/30 { box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.3); }
-        .ring-slate-600 { box-shadow: 0 0 0 2px #475569; }
-        .ring-dark-900 { box-shadow: 0 0 0 2px #0d1424; }
-
-        /* --- RESPONSIVE BREAKPOINTS --- */
-        @media (min-width: 640px) {
-            .sm\:flex { display: flex; }
-            .sm\:block { display: block; }
-            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .sm\:col-span-2 { grid-column: span 2 / span 2; }
-            .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .sm\:flex-row { flex-direction: row; }
-            .sm\:items-center { align-items: center; }
-            .sm\:items-end { align-items: flex-end; }
-            .sm\:w-80 { width: 20rem; }
-            .sm\:w-96 { width: 24rem; }
-            .sm\:p-5 { padding: 1.25rem; }
-            .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
-            .sm\:pb-8 { padding-bottom: 2rem; }
-            .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
-            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-            .sm\:self-auto { align-self: auto; }
-        }
-
-        @media (min-width: 768px) {
-            .md\:flex { display: flex; }
-            .md\:hidden { display: none; }
-            .md\:pb-10 { padding-bottom: 2.5rem; }
-        }
-
-        @media (min-width: 1024px) {
-            .lg\:flex { display: flex; }
-            .lg\:block { display: block; }
-            .lg\:hidden { display: none; }
-            .lg\:w-72 { width: 18rem; }
-            .lg\:w-80 { width: 20rem; }
-            .lg\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-        }
-
-        @media (min-width: 1280px) {
-            .xl\:inline { display: inline; }
-        }
-    </style>
-</head>
-<body class="bg-dark-950 text-slate-200 min-h-screen overflow-x-hidden">
-
-    <!-- ================= AUTHENTICATION SCREEN (INSCRIPTION & SE CONNECTER) ================= -->
-    <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-        <div class="w-full max-w-md bg-dark-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative z-10">
-            <!-- Brand Header -->
-            <div class="text-center mb-6">
-                <span class="text-3xl font-black tracking-wider hitafa-logo-gradient">HITAFA</span>
-                <p class="text-xs text-slate-400 mt-1">Tambajotra Sosialy Malagasy • Numero finday &amp; Mot de passe</p>
-            </div>
-
-            <!-- Auth Mode Switcher -->
-            <div class="grid grid-cols-2 gap-2 p-1 bg-dark-800 rounded-xl mb-5 border border-slate-700/60">
-                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-brand text-white transition">
-                    Se connecter
-                </button>
-                <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition">
-                    Inscription
-                </button>
-            </div>
-
-            <!-- Error Message Box -->
-            <div id="authErrorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-medium"></div>
-
-            <!-- LOGIN FORM (SE CONNECTER) -->
-            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Numero finday</label>
-                    <input type="tel" id="loginPhone" required placeholder="034 00 000 00" class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 px-3.5 text-sm text-white placeholder-slate-500 outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mot de passe</label>
-                    <div class="relative">
-                        <input type="password" id="loginPassword" required placeholder="Ampidiro ny mot de passe" class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 pl-3.5 pr-10 text-sm text-white placeholder-slate-500 outline-none transition">
-                        <button type="button" onclick="togglePasswordVisibility('loginPassword', 'loginEyeIcon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-400">
-                            <i id="loginEyeIcon" class="fa-regular fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-brand bg-gradient-brand-hover text-white font-bold text-sm shadow-neon-cyan transition">
-                    Se connecter
-                </button>
-            </form>
-
-            <!-- REGISTER FORM (INSCRIPTION) -->
-            <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Anarana feno</label>
-                    <input type="text" id="regName" required placeholder="Ohatra: Tsaro Rakoto" class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3.5 text-sm text-white placeholder-slate-500 outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Numero finday</label>
-                    <input type="tel" id="regPhone" required placeholder="034 00 000 00" class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3.5 text-sm text-white placeholder-slate-500 outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Mot de passe</label>
-                    <div class="relative">
-                        <input type="password" id="regPassword" required placeholder="Farafahakeliny 4 litera/isa" class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 pl-3.5 pr-10 text-sm text-white placeholder-slate-500 outline-none transition">
-                        <button type="button" onclick="togglePasswordVisibility('regPassword', 'regEyeIcon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-400">
-                            <i id="regEyeIcon" class="fa-regular fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Tanàna / Faritra</label>
-                    <select id="regCity" class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-sm text-white outline-none transition">
-                        <option value="Antananarivo">Antananarivo</option>
-                        <option value="Toamasina">Toamasina</option>
-                        <option value="Mahajanga">Mahajanga</option>
-                        <option value="Fianarantsoa">Fianarantsoa</option>
-                        <option value="Toliara">Toliara</option>
-                        <option value="Antsiranana">Antsiranana</option>
-                    </select>
-                </div>
-
-                <!-- User-Uploaded Photo de profil ONLY (NO preset avatars) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Photo de profil (Mampiditra sary avy amin'ny fitaovana)</label>
-                    <input type="file" id="regAvatarFile" accept="image/*" onchange="handleRegAvatarFile(event)" class="w-full bg-dark-800 border border-slate-700 rounded-xl py-1.5 px-3 text-xs text-slate-300 outline-none transition">
-                    <input type="url" id="regAvatarUrl" oninput="handleRegAvatarUrl(this.value)" placeholder="Na ampifidiro lien sary (URL) manokana raha tiana..." class="w-full mt-2 bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-xs text-white placeholder-slate-500 outline-none transition">
-                    <div id="regAvatarPreviewWrap" class="hidden mt-2 flex items-center gap-2.5 bg-dark-800/80 p-2 rounded-xl border border-slate-700">
-                        <img id="regAvatarPreviewImg" src="" alt="Aperçu Photo de profil" class="w-10 h-10 rounded-full object-cover ring-2 ring-cyan-400">
-                        <span class="text-xs text-slate-300 flex-1 truncate">Sary voafantina</span>
-                        <button type="button" onclick="clearRegAvatar()" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Esory</button>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-brand bg-gradient-brand-hover text-white font-bold text-sm shadow-neon-cyan transition">
-                    Hamorona kaonty (Inscription)
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MAIN APPLICATION WRAPPER ================= -->
-    <div id="mainAppWrapper" class="hidden min-h-screen flex flex-col">
-
-        <!-- ================= TOP NAVIGATION BAR ================= -->
-        <header class="sticky top-0 z-40 bg-dark-900 border-b border-slate-800 shadow-lg">
-            <div class="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-
-                <!-- Left: HITAFA Logo & Search Input -->
-                <div class="flex items-center gap-2 sm:gap-3 flex-1 max-w-md">
-                    <button onclick="switchView('feed')" class="flex items-center gap-1.5 shrink-0 outline-none" title="HITAFA Fandraisana">
-                        <span class="text-xl sm:text-2xl font-black tracking-wider hitafa-logo-gradient">HITAFA</span>
-                    </button>
-
-                    <div class="relative flex-1">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm"></i>
-                        <input
-                            type="text"
-                            id="globalSearchInput"
-                            oninput="handleGlobalSearch(this.value)"
-                            placeholder="Karohy ao amin'ny HITAFA..."
-                            class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-full py-1.5 sm:py-2 pl-9 pr-4 text-xs sm:text-sm text-slate-100 placeholder-slate-400 outline-none transition"
-                        >
-                    </div>
-                </div>
-
-                <!-- Center: Primary Navigation Tabs (Desktop & Tablet) -->
-                <nav class="hidden md:flex items-center justify-center gap-1 flex-1 max-w-xl">
-                    <button onclick="switchView('feed')" id="nav-feed" class="nav-tab active flex-1 py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-cyan-400 bg-cyan-500/10 transition relative">
-                        <i class="fa-solid fa-house text-lg"></i>
-                        <span class="hidden xl:inline">Fandraisana</span>
-                        <span class="nav-indicator absolute bottom-0 left-3 right-3 h-0.5 bg-cyan-400 rounded-full shadow-neon-cyan"></span>
-                    </button>
-
-                    <button onclick="switchView('friends')" id="nav-friends" class="nav-tab flex-1 py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-slate-400 hover:text-slate-100 hover:bg-dark-800/70 transition relative">
-                        <i class="fa-solid fa-user-group text-lg"></i>
-                        <span class="hidden xl:inline">Namana</span>
-                        <span class="nav-indicator hidden absolute bottom-0 left-3 right-3 h-0.5 bg-cyan-400 rounded-full shadow-neon-cyan"></span>
-                    </button>
-
-                    <button onclick="openChatPopup('Hafatra HITAFA')" id="nav-messages" class="nav-tab flex-1 py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-slate-400 hover:text-slate-100 hover:bg-dark-800/70 transition relative">
-                        <i class="fa-solid fa-comment-dots text-lg"></i>
-                        <span class="hidden xl:inline">Hafatra</span>
-                        <span class="nav-indicator hidden absolute bottom-0 left-3 right-3 h-0.5 bg-cyan-400 rounded-full shadow-neon-cyan"></span>
-                    </button>
-
-                    <button onclick="switchView('notifications')" id="nav-notifications" class="nav-tab flex-1 py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-slate-400 hover:text-slate-100 hover:bg-dark-800/70 transition relative">
-                        <div class="relative">
-                            <i class="fa-solid fa-bell text-lg"></i>
-                            <span id="notifBadge" class="absolute -top-1.5 -right-2 bg-rose-500 text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
-                        </div>
-                        <span class="hidden xl:inline">Fampandrenesana</span>
-                        <span class="nav-indicator hidden absolute bottom-0 left-3 right-3 h-0.5 bg-cyan-400 rounded-full shadow-neon-cyan"></span>
-                    </button>
-
-                    <!-- Exclusive Admin Tab (Only visible for 0385538889) -->
-                    <button onclick="switchView('admin')" id="nav-admin" class="nav-tab hidden flex-1 py-2.5 px-3 rounded-xl items-center justify-center gap-1.5 text-sm font-bold text-amber-300 hover:text-amber-200 hover:bg-amber-500/15 border border-amber-500/30 transition relative">
-                        <i class="fa-solid fa-shield-halved text-base text-amber-400"></i>
-                        <span class="hidden xl:inline">Admin</span>
-                        <span class="nav-indicator hidden absolute bottom-0 left-3 right-3 h-0.5 bg-amber-400 rounded-full"></span>
-                    </button>
-                </nav>
-
-                <!-- Right: User Profile Quick-Access & Logout -->
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <button onclick="toggleMobileDrawer('left')" class="lg:hidden p-2 rounded-full bg-dark-800 hover:bg-dark-700 text-slate-300 hover:text-cyan-400 transition" title="Menu">
-                        <i class="fa-solid fa-bars text-sm"></i>
-                    </button>
-
-                    <button onclick="switchView('profile')" class="flex items-center gap-2 py-1 px-2 sm:px-2.5 rounded-full bg-dark-800 hover:bg-dark-700 border border-slate-700/70 transition">
-                        <span id="navUserAvatarBox" class="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-cyan-500/20 text-cyan-300 text-xs font-extrabold ring-2 ring-cyan-400 shrink-0"></span>
-                        <span id="navUserName" class="hidden sm:block text-xs font-semibold text-slate-200 max-w-[110px] truncate">Mpampiasa</span>
-                    </button>
-
-                    <button onclick="handleLogout()" class="p-2 rounded-full bg-dark-800 hover:bg-rose-500/20 border border-slate-700/70 text-slate-300 hover:text-rose-400 transition" title="Hivoaka (Se déconnecter)">
-                        <i class="fa-solid fa-right-from-bracket text-sm"></i>
-                    </button>
-
-                    <button onclick="toggleMobileDrawer('right')" class="lg:hidden p-2 rounded-full bg-dark-800 hover:bg-dark-700 text-slate-300 hover:text-cyan-400 transition" title="Namana an-tserasera">
-                        <i class="fa-solid fa-users text-sm"></i>
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <!-- ================= MOBILE BOTTOM NAVIGATION BAR ================= -->
-        <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-dark-900 border-t border-slate-800 px-2 py-1.5 flex items-center justify-around">
-            <button onclick="switchView('feed')" id="mob-feed" class="mob-tab flex flex-col items-center gap-0.5 p-1.5 rounded-xl text-cyan-400">
-                <i class="fa-solid fa-house text-base"></i>
-                <span class="text-[10px] font-semibold">Fandraisana</span>
-            </button>
-            <button onclick="switchView('friends')" id="mob-friends" class="mob-tab flex flex-col items-center gap-0.5 p-1.5 rounded-xl text-slate-400">
-                <i class="fa-solid fa-user-group text-base"></i>
-                <span class="text-[10px] font-medium">Namana</span>
-            </button>
-            <button onclick="openChatPopup('Hafatra HITAFA')" id="mob-messages" class="mob-tab flex flex-col items-center gap-0.5 p-1.5 rounded-xl text-slate-400">
-                <i class="fa-solid fa-comment-dots text-base"></i>
-                <span class="text-[10px] font-medium">Hafatra</span>
-            </button>
-            <button onclick="switchView('notifications')" id="mob-notifications" class="mob-tab flex flex-col items-center gap-0.5 p-1.5 rounded-xl text-slate-400 relative">
-                <i class="fa-solid fa-bell text-base"></i>
-                <span class="text-[10px] font-medium">Fampandrenesana</span>
-            </button>
-            <button onclick="switchView('profile')" id="mob-profile" class="mob-tab flex flex-col items-center gap-0.5 p-1.5 rounded-xl text-slate-400">
-                <i class="fa-solid fa-user text-base"></i>
-                <span class="text-[10px] font-medium">Profil</span>
-            </button>
-            <button onclick="switchView('admin')" id="mob-admin" class="mob-tab hidden flex-col items-center gap-0.5 p-1.5 rounded-xl text-amber-400">
-                <i class="fa-solid fa-shield-halved text-base"></i>
-                <span class="text-[10px] font-bold">Admin</span>
-            </button>
-        </nav>
-
-        <!-- ================= MAIN LAYOUT CONTAINER ================= -->
-        <div class="max-w-[1440px] w-full mx-auto flex flex-1 justify-between gap-4 px-2 sm:px-4 lg:px-6 pt-4 pb-20 md:pb-10 relative">
-
-            <!-- Mobile Drawer Backdrop -->
-            <div id="drawerBackdrop" onclick="closeDrawers()" class="fixed inset-0 bg-dark-950/75 z-40 hidden lg:hidden"></div>
-
-            <!-- ================= LEFT SIDEBAR (VONDRONA & HETSITSAKA) ================= -->
-            <aside id="leftSidebar" class="fixed lg:sticky top-16 left-0 z-50 lg:z-20 w-72 lg:w-72 shrink-0 bg-dark-900 lg:bg-transparent border-r lg:border-0 border-slate-800 p-4 lg:p-0 overflow-y-auto transition transform -translate-x-full lg:translate-x-0 space-y-4 self-start">
-
-                <!-- User Mini Card -->
-                <div onclick="switchView('profile'); closeDrawers();" class="bg-dark-900 border border-slate-800/80 hover:border-cyan-500/30 rounded-2xl p-3.5 cursor-pointer transition shadow-lg">
-                    <div class="flex items-center gap-3">
-                        <div class="relative shrink-0">
-                            <span id="sidebarUserAvatarBox" class="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-cyan-500/20 text-cyan-300 text-base font-extrabold ring-2 ring-cyan-400"></span>
-                            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-400 border-2 border-dark-900 rounded-full"></span>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <h3 id="sidebarUserName" class="font-bold text-sm text-slate-100 hover:text-cyan-400 transition truncate">Mpampiasa</h3>
-                                <span id="sidebarVerifiedBadge" class="hidden text-cyan-400 text-xs" title="Verified"><i class="fa-solid fa-circle-check"></i></span>
-                            </div>
-                            <p id="sidebarUserLocation" class="text-xs text-slate-400 flex items-center gap-1 mt-0.5 truncate">
-                                <i class="fa-solid fa-location-dot text-cyan-400"></i> Antananarivo, MG
-                            </p>
-                            <p id="sidebarUserPhone" class="text-[11px] text-cyan-400/90 font-mono mt-0.5 truncate"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Primary Shortcuts -->
-                <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-3 space-y-1 shadow-lg">
-                    <button onclick="switchView('friends'); closeDrawers();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-dark-800 hover:text-cyan-400 transition">
-                        <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
-                            <i class="fa-solid fa-user-group"></i>
-                        </div>
-                        <span>Namana</span>
-                    </button>
-
-                    <button onclick="switchView('feed'); closeDrawers();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-dark-800 hover:text-cyan-400 transition">
-                        <div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center">
-                            <i class="fa-solid fa-users-rectangle"></i>
-                        </div>
-                        <span>Vondrona (Groupes)</span>
-                    </button>
-
-                    <button onclick="switchView('admin'); closeDrawers();" id="sidebarAdminBtn" class="hidden w-full items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <span>Admin</span>
-                        </div>
-                        <span class="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-dark-950">Admin</span>
-                    </button>
-                </div>
-
-                <!-- Groups Card -->
-                <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-4 shadow-lg">
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Vondrona HITAFA</h4>
-                        <span class="text-[11px] text-cyan-400 font-semibold">Madagasikara</span>
-                    </div>
-                    <div class="space-y-2.5">
-                        <div onclick="showToast('Vondrona: MPANAO CODE MALAGASY')" class="flex items-center gap-3 p-1.5 rounded-xl hover:bg-dark-800 cursor-pointer transition">
-                            <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-bold text-xs shrink-0">MG</div>
-                            <div class="min-w-0">
-                                <p class="text-xs font-semibold text-slate-200 truncate">Mpanao Code Malagasy</p>
-                                <p class="text-[11px] text-slate-400">Vondrona Teknolojia</p>
-                            </div>
-                        </div>
-                        <div onclick="showToast('Vondrona: MPITIA DIA MADAGASIKARA')" class="flex items-center gap-3 p-1.5 rounded-xl hover:bg-dark-800 cursor-pointer transition">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0">DIA</div>
-                            <div class="min-w-0">
-                                <p class="text-xs font-semibold text-slate-200 truncate">Mpitia Dia Madagasikara</p>
-                                <p class="text-[11px] text-slate-400">Fizahan-tany &amp; Kolontsaina</p>
-                            </div>
-                        </div>
-                        <div onclick="showToast('Vondrona: TSENA MALAGASY ONLINE')" class="flex items-center gap-3 p-1.5 rounded-xl hover:bg-dark-800 cursor-pointer transition">
-                            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold text-xs shrink-0">TSN</div>
-                            <div class="min-w-0">
-                                <p class="text-xs font-semibold text-slate-200 truncate">Tsena Malagasy Online</p>
-                                <p class="text-[11px] text-slate-400">Varotra &amp; Tolotra</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- ================= CENTER MAIN CONTENT AREA ================= -->
-            <main class="flex-1 min-w-0 max-w-2xl mx-auto w-full space-y-5">
-
-                <!-- VIEW 1: NEWS FEED (FANDRAISANA) -->
-                <section id="view-feed" class="space-y-5">
-
-                    <!-- Stories Carousel -->
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4 shadow-lg">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Stories</h2>
-                            <span id="storiesCountLabel" class="text-[11px] text-slate-500">0 stories</span>
-                        </div>
-                        <div id="storiesContainer" class="flex items-center gap-3 overflow-x-auto pb-1">
-                            <!-- Add Story Card -->
-                            <button onclick="openAddStoryModal()" class="relative w-24 h-36 sm:h-40 rounded-2xl overflow-hidden bg-dark-800 border border-dashed border-cyan-500/40 hover:border-cyan-400 shrink-0 flex flex-col items-center justify-center p-2 transition group">
-                                <div id="addStoryUserAvatarBox" class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center bg-cyan-500/20 text-cyan-300 text-sm font-extrabold ring-2 ring-cyan-400 mb-2"></div>
-                                <span class="w-7 h-7 rounded-full bg-gradient-brand text-white flex items-center justify-center text-xs font-bold mb-1">
-                                    <i class="fa-solid fa-plus"></i>
-                                </span>
-                                <span class="text-[11px] font-bold text-slate-200 text-center leading-tight">Hampiditra Story</span>
-                            </button>
-                            <!-- User Stories Rendered Dynamically -->
-                        </div>
-                    </div>
-
-                    <!-- Post Composer Box -->
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-4 shadow-lg space-y-3">
-                        <div class="flex items-start gap-3">
-                            <span id="composerUserAvatarBox" class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center bg-cyan-500/20 text-cyan-300 text-sm font-extrabold ring-2 ring-cyan-500/30 shrink-0 mt-0.5"></span>
-                            <div class="flex-1 min-w-0">
-                                <textarea
-                                    id="postContentInput"
-                                    rows="2"
-                                    placeholder="Inona no ao an-tsainao?"
-                                    class="w-full bg-dark-800/80 border border-slate-700/70 focus:border-cyan-400 rounded-xl p-3 text-sm text-slate-100 placeholder-slate-400 outline-none resize-none transition"
-                                ></textarea>
-
-                                <!-- Mood indicator -->
-                                <div id="selectedMoodBadge" class="hidden mt-2 inline-flex items-center gap-1.5 bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold px-3 py-1 rounded-full">
-                                    <span id="selectedMoodText"></span>
-                                    <button type="button" onclick="clearMood()" class="hover:text-white ml-1"><i class="fa-solid fa-xmark"></i></button>
-                                </div>
-
-                                <!-- Background selector -->
-                                <div id="bgSelectorRow" class="hidden mt-2.5 flex items-center gap-2 flex-wrap">
-                                    <span class="text-xs text-slate-400">Loko:</span>
-                                    <button type="button" onclick="setPostBg('post-bg-none')" class="w-6 h-6 rounded-full bg-dark-700 border border-slate-500 text-[10px]" title="Tsotra"></button>
-                                    <button type="button" onclick="setPostBg('post-bg-ocean')" class="w-6 h-6 rounded-full bg-blue-500/20 border border-cyan-400" title="Ranomasina"></button>
-                                    <button type="button" onclick="setPostBg('post-bg-sunset')" class="w-6 h-6 rounded-full bg-rose-500/20 border border-rose-400/40" title="Filentehan'ny masoandro"></button>
-                                    <button type="button" onclick="setPostBg('post-bg-forest')" class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400" title="Ala maitso"></button>
-                                    <button type="button" onclick="setPostBg('post-bg-neon')" class="w-6 h-6 rounded-full bg-purple-500/15 border border-cyan-400" title="Neon"></button>
-                                </div>
-
-                                <!-- Post Photo Upload / URL Input -->
-                                <div id="imageInputRow" class="hidden mt-2.5 space-y-2">
-                                    <input
-                                        type="file"
-                                        id="postImageFileInput"
-                                        accept="image/*"
-                                        onchange="handlePostImageFile(event)"
-                                        class="w-full bg-dark-800 border border-slate-700 rounded-xl py-1.5 px-3 text-xs text-slate-300 outline-none transition"
-                                    >
-                                    <input
-                                        type="url"
-                                        id="postImageUrlInput"
-                                        oninput="handlePostImageUrl(this.value)"
-                                        placeholder="Na ampifidiro lien sary (URL)..."
-                                        class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-xs text-slate-100 placeholder-slate-500 outline-none transition"
-                                    >
-                                    <div id="postImagePreviewBox" class="hidden relative rounded-xl overflow-hidden border border-slate-700">
-                                        <img id="postImagePreviewImg" src="" alt="Sary havoaka" class="w-full max-h-64 object-cover">
-                                        <button type="button" onclick="clearPostImage()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-dark-950/80 text-white flex items-center justify-center hover:bg-rose-500 transition">
-                                            <i class="fa-solid fa-xmark text-xs"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Composer Toolbar -->
-                        <div class="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-1 sm:gap-2">
-                                <button type="button" onclick="toggleImageInput()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-emerald-400 hover:bg-emerald-500/15 transition">
-                                    <i class="fa-regular fa-image text-sm"></i>
-                                    <span>Sary</span>
-                                </button>
-                                <button type="button" onclick="toggleMoodPicker()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-amber-400 hover:bg-amber-500/15 transition">
-                                    <i class="fa-regular fa-face-smile text-sm"></i>
-                                    <span>Fihetseham-po</span>
-                                </button>
-                                <button type="button" onclick="toggleBgSelector()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-cyan-400 hover:bg-cyan-500/15 transition">
-                                    <i class="fa-solid fa-palette text-sm"></i>
-                                    <span>Loko</span>
-                                </button>
-                            </div>
-
-                            <button type="button" onclick="createNewPost()" class="px-4 py-2 rounded-xl bg-gradient-brand bg-gradient-brand-hover text-white text-xs sm:text-sm font-bold shadow-neon-cyan transition">
-                                Hamoaka
-                            </button>
-                        </div>
-
-                        <!-- Mood Picker Row -->
-                        <div id="moodPickerRow" class="hidden pt-2 border-t border-slate-800/70 flex flex-wrap gap-1.5">
-                            <button type="button" onclick="selectMood('😊 Faly')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 text-xs text-slate-200">😊 Faly</button>
-                            <button type="button" onclick="selectMood('🔥 Mazoto')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 text-xs text-slate-200">🔥 Mazoto</button>
-                            <button type="button" onclick="selectMood('🇲🇬 Mirehareha')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 text-xs text-slate-200">🇲🇬 Mirehareha</button>
-                            <button type="button" onclick="selectMood('☕ Misotro kafe')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 text-xs text-slate-200">☕ Misotro kafe</button>
-                            <button type="button" onclick="selectMood('🎶 Mihaino mozika')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 text-xs text-slate-200">🎶 Mihaino mozika</button>
-                        </div>
-                    </div>
-
-                    <!-- News Feed Posts Container -->
-                    <div id="postsFeedContainer" class="space-y-4">
-                        <!-- Rendered dynamically from real user posts -->
-                    </div>
-                </section>
-
-                <!-- VIEW 2: FRIENDS (NAMANA) -->
-                <section id="view-friends" class="hidden space-y-4">
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-5 shadow-lg">
-                        <h2 class="text-lg font-extrabold text-white mb-1">Namana ao amin'ny HITAFA</h2>
-                        <p class="text-xs text-slate-400 mb-4">Ampifandraiso amin'ny mpampiasa hafa ao amin'ny tambajotra.</p>
-                        <div id="friendsAccountsList" class="space-y-2.5">
-                            <!-- Populated dynamically from registered users -->
-                        </div>
-                    </div>
-                </section>
-
-                <!-- VIEW 3: NOTIFICATIONS (FAMPANDRENESANA) -->
-                <section id="view-notifications" class="hidden space-y-4">
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-5 shadow-lg">
-                        <div class="flex items-center justify-between mb-4">
-                            <h2 class="text-lg font-extrabold text-white">Fampandrenesana</h2>
-                            <button onclick="clearNotifications()" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300">Fafao rehetra</button>
-                        </div>
-                        <div id="notificationsList" class="space-y-2.5">
-                            <!-- Rendered dynamically -->
-                        </div>
-                    </div>
-                </section>
-
-                <!-- VIEW 4: USER PROFILE (PROFIL) -->
-                <section id="view-profile" class="hidden space-y-4">
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl overflow-hidden shadow-lg">
-                        <div class="h-32 sm:h-44 bg-gradient-header border-b border-slate-800"></div>
-                        <div class="px-4 sm:px-6 pb-6">
-                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 mb-4">
-                                <div class="flex items-end gap-3.5">
-                                    <span id="profileUserAvatarBox" class="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center bg-dark-800 text-cyan-300 text-2xl font-black ring-4 ring-dark-900 shadow-xl shrink-0"></span>
-                                    <div class="pb-1 min-w-0">
-                                        <h2 id="profileUserName" class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-1.5 truncate">Mpampiasa</h2>
-                                        <p id="profileUserPhone" class="text-xs text-cyan-400 font-mono mt-0.5"></p>
-                                        <p id="profileUserCity" class="text-xs text-slate-400 mt-0.5"></p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <button onclick="toggleEditProfileBox()" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
-                                        <i class="fa-solid fa-pen mr-1 text-cyan-400"></i> Hanova Profil &amp; Photo
-                                    </button>
-                                    <button onclick="handleLogout()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300 transition">
-                                        Hivoaka
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Edit Profile & Custom Photo Upload Box -->
-                            <div id="editProfileBox" class="hidden mb-5 p-4 rounded-2xl bg-dark-800/80 border border-slate-700 space-y-3">
-                                <h3 class="text-sm font-bold text-white">Hanova ny Profil sy Photo de profil</h3>
-                                <div>
-                                    <label class="block text-xs text-slate-300 mb-1">Anarana feno</label>
-                                    <input type="text" id="editProfileNameInput" class="w-full bg-dark-900 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-sm text-white outline-none">
-                                </div>
-                                <div>
-                                    <label class="block text-xs text-slate-300 mb-1">Tanàna</label>
-                                    <input type="text" id="editProfileCityInput" class="w-full bg-dark-900 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-sm text-white outline-none">
-                                </div>
-                                <div>
-                                    <label class="block text-xs text-slate-300 mb-1">Photo de profil vaovao (avy amin'ny fitaovana)</label>
-                                    <input type="file" id="editProfileAvatarFile" accept="image/*" onchange="handleEditAvatarFile(event)" class="w-full bg-dark-900 border border-slate-700 rounded-xl py-1.5 px-3 text-xs text-slate-300 outline-none">
-                                    <input type="url" id="editProfileAvatarUrl" oninput="handleEditAvatarUrl(this.value)" placeholder="Na lien sary (URL) manokana..." class="w-full mt-2 bg-dark-900 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-xs text-white outline-none">
-                                </div>
-                                <div class="flex justify-end gap-2">
-                                    <button type="button" onclick="toggleEditProfileBox()" class="px-3.5 py-1.5 rounded-xl bg-dark-700 text-xs font-semibold text-slate-300">Aoka ihany</button>
-                                    <button type="button" onclick="saveProfileChanges()" class="px-4 py-1.5 rounded-xl bg-gradient-brand text-xs font-bold text-white">Tehirizo</button>
-                                </div>
-                            </div>
-
-                            <h3 id="profilePostsHeading" class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Lahatsoratra nataoko</h3>
-                            <div id="profilePostsContainer" class="space-y-4"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- VIEW 5: ADMIN DASHBOARD (EXCLUSIVE FOR 0385538889) -->
-                <section id="view-admin" class="hidden space-y-5">
-                    <div class="bg-dark-900 border border-amber-500/40 rounded-2xl p-5 shadow-xl">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">
-                                    <i class="fa-solid fa-crown"></i> Admin • 0385538889
-                                </span>
-                                <h2 class="text-xl font-extrabold text-white mt-2">Tontolon'ny Admin HITAFA</h2>
-                                <p class="text-xs text-slate-400">Karohy ny kaonty, omeo Badge Verified (coche), ary ampitomboy ny reaction hatramin'ny 5,000.</p>
-                            </div>
-                            <button onclick="refreshAdminFromTurso()" class="px-3.5 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-xs font-bold text-cyan-400 flex items-center gap-2 transition">
-                                <i class="fa-solid fa-database"></i> Havaozina ny DB
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 1. Search Registered Accounts + Verified Badge Toggle -->
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-5 shadow-lg space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base font-bold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-users-gear text-cyan-400"></i>
-                                    Kaonty Voasoratra Anarana
-                                </h3>
-                                <p class="text-xs text-slate-400">Tsindrio ny bokotra <span class="text-cyan-400 font-semibold">Verified</span> mba hanomezana na hanesorana ny badge voamarina.</p>
-                            </div>
-                            <span id="adminUserCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 self-start sm:self-auto">
-                                0 kaonty
-                            </span>
-                        </div>
-
-                        <div class="relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400 text-sm"></i>
-                            <input
-                                type="text"
-                                id="adminAccountSearchInput"
-                                oninput="renderAdminAccounts()"
-                                placeholder="Karohy amin'ny anarana, numero finday, na tanàna..."
-                                class="w-full bg-dark-800 border border-slate-700 focus:border-amber-400 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-400 outline-none transition"
-                            >
-                        </div>
-
-                        <div id="adminAccountsList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
-                    </div>
-
-                    <!-- 2. Boost Post Reactions Up To 5000 -->
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-5 shadow-lg space-y-4">
-                        <div>
-                            <h3 class="text-base font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-bolt text-amber-400"></i>
-                                Mampitombo Reaction (Hatramin'ny 5,000 isa)
-                            </h3>
-                            <p class="text-xs text-slate-400">Safidio ny lahatsoratra avy amin'ny mpampiasa ary farito ny isan'ny reaction (0 - 5000).</p>
-                        </div>
-
-                        <div id="adminNoPostsNotice" class="hidden p-3.5 rounded-xl bg-dark-800 border border-slate-700 text-xs text-slate-400">
-                            Tsy mbola misy lahatsoratra (post) navoakan'ny mpampiasa. Rehefa misy mamoaka post dia afaka mampitombo reaction hatramin'ny 5,000 eto ianao.
-                        </div>
-
-                        <div id="adminReactionControls" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-                                <div class="sm:col-span-2">
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Safidio ny lahatsoratra (Post)</label>
-                                    <select id="adminPostSelect" onchange="syncAdminReactionInputs()" class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2.5 px-3 text-xs sm:text-sm text-white outline-none transition"></select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Isan'ny reaction (Max 5000)</label>
-                                    <input
-                                        type="number"
-                                        id="adminReactionNumberInput"
-                                        min="0"
-                                        max="5000"
-                                        value="0"
-                                        oninput="syncAdminSliderFromNumber(this.value)"
-                                        class="w-full bg-dark-800 border border-slate-700 focus:border-amber-400 rounded-xl py-2.5 px-3 text-sm font-bold text-amber-300 outline-none transition"
-                                    >
-                                </div>
-                            </div>
-
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between text-xs text-slate-400">
-                                    <span>0</span>
-                                    <span id="adminReactionPreviewLabel" class="font-bold text-cyan-400">0 reactions</span>
-                                    <span>5,000</span>
-                                </div>
-                                <input
-                                    type="range"
-                                    id="adminReactionSlider"
-                                    min="0"
-                                    max="5000"
-                                    step="1"
-                                    value="0"
-                                    oninput="syncAdminNumberFromSlider(this.value)"
-                                    class="w-full cursor-pointer"
-                                >
-                            </div>
-
-                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                                <div class="flex flex-wrap gap-2">
-                                    <button type="button" onclick="setAdminReactionPreset(500)" class="px-3 py-1.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-xs font-bold text-slate-200 transition">500</button>
-                                    <button type="button" onclick="setAdminReactionPreset(1500)" class="px-3 py-1.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-xs font-bold text-slate-200 transition">1,500</button>
-                                    <button type="button" onclick="setAdminReactionPreset(3500)" class="px-3 py-1.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-xs font-bold text-slate-200 transition">3,500</button>
-                                    <button type="button" onclick="setAdminReactionPreset(5000)" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-extrabold text-amber-300 transition">5,000 MAX</button>
-                                </div>
-
-                                <button type="button" onclick="applyAdminReactionBoost()" class="px-5 py-2.5 rounded-xl bg-gradient-admin bg-gradient-admin-hover text-dark-950 font-extrabold text-xs sm:text-sm shadow-neon-cyan transition flex items-center gap-2">
-                                    <i class="fa-solid fa-check-double"></i>
-                                    <span>Ampiharo ny Reaction</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-            <!-- ================= RIGHT SIDEBAR (MPAMPIASA VOASORATRA ANARANA) ================= -->
-            <aside id="rightSidebar" class="fixed lg:sticky top-16 right-0 z-50 lg:z-20 w-72 lg:w-72 shrink-0 bg-dark-900 lg:bg-transparent border-l lg:border-0 border-slate-800 p-4 lg:p-0 overflow-y-auto transition transform translate-x-full lg:translate-x-0 space-y-4 self-start">
-                <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-4 shadow-lg">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Mpampiasa ao amin'ny HITAFA</h4>
-                    <div id="onlineContactsList" class="space-y-2.5">
-                        <!-- Rendered dynamically from registered users -->
-                    </div>
-                </div>
-            </aside>
-        </div>
-    </div>
-
-    <!-- ================= ADD STORY MODAL ================= -->
-    <div id="addStoryModal" class="fixed inset-0 z-[60] bg-dark-950/80 hidden items-center justify-center p-4">
-        <div class="bg-dark-900 border border-slate-700 rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-white">Hampiditra Story</h3>
-                <button onclick="closeAddStoryModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">Sary Story (avy amin'ny fitaovana)</label>
-                <input type="file" id="newStoryFile" accept="image/*" onchange="handleStoryImageFile(event)" class="w-full bg-dark-800 border border-slate-700 rounded-xl py-1.5 px-3 text-xs text-slate-300 outline-none">
-                <input type="url" id="newStoryImgUrl" oninput="handleStoryImageUrl(this.value)" placeholder="Na lien sary (URL)..." class="w-full mt-2 bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-xs text-white outline-none">
-            </div>
-            <div>
-                <label class="block text-xs text-slate-300 mb-1">Hafatra fohy (Caption)</label>
-                <input type="text" id="newStoryCaption" placeholder="Soraty eto ny hafatra..." class="w-full bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-sm text-white outline-none">
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeAddStoryModal()" class="px-4 py-2 rounded-xl bg-dark-800 text-xs font-semibold text-slate-300">Aoka ihany</button>
-                <button onclick="submitNewStory()" class="px-4 py-2 rounded-xl bg-gradient-brand text-xs font-bold text-white">Havoaka</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= STORY VIEWER MODAL ================= -->
-    <div id="storyViewerModal" class="fixed inset-0 z-[70] bg-dark-950/90 hidden items-center justify-center p-4">
-        <div class="bg-dark-900 border border-slate-700 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
-            <div class="p-3.5 flex items-center justify-between border-b border-slate-800">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="storyViewerAvatarBox" class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center bg-cyan-500/20 text-cyan-300 text-xs font-extrabold ring-2 ring-cyan-400 shrink-0"></span>
-                    <span id="storyViewerUser" class="text-sm font-bold text-white truncate"></span>
-                </div>
-                <button onclick="closeStoryViewer()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div id="storyViewerMediaBox" class="bg-dark-950 flex items-center justify-center min-h-[240px] max-h-96 overflow-hidden">
-                <img id="storyViewerImg" src="" alt="Story" class="w-full max-h-96 object-cover hidden">
-                <p id="storyViewerTextOnly" class="p-6 text-center text-base font-bold text-white hidden"></p>
-            </div>
-            <div id="storyViewerCaptionWrap" class="p-4 text-sm text-slate-200 text-center"></div>
-        </div>
-    </div>
-
-    <!-- ================= QUICK CHAT POPUP ================= -->
-    <div id="chatPopup" class="fixed bottom-4 right-4 z-50 w-80 sm:w-96 bg-dark-900 border border-slate-700 rounded-2xl shadow-2xl hidden flex-col overflow-hidden">
-        <div class="px-4 py-3 bg-dark-800 border-b border-slate-700 flex items-center justify-between">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-                <h4 id="chatContactName" class="text-sm font-bold text-white truncate">Hafatra</h4>
-            </div>
-            <button onclick="closeChatPopup()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="chatMessagesBox" class="p-3.5 h-64 overflow-y-auto space-y-2.5 bg-dark-950/60"></div>
-        <form onsubmit="sendChatMessage(event)" class="p-2.5 bg-dark-900 border-t border-slate-800 flex items-center gap-2">
-            <input type="text" id="chatInput" placeholder="Soraty ny hafatra..." class="flex-1 bg-dark-800 border border-slate-700 focus:border-cyan-400 rounded-xl py-2 px-3 text-xs sm:text-sm text-white outline-none">
-            <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-brand text-white text-xs font-bold"><i class="fa-solid fa-paper-plane"></i></button>
-        </form>
-    </div>
-
-    <!-- ================= TOAST NOTIFICATION ================= -->
-    <div id="toastBanner" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-xl bg-dark-800 border border-cyan-400/50 text-xs sm:text-sm font-semibold text-white shadow-2xl"></div>
-
-    <script>
-        // --- TURSO LIBSQL DATABASE CLIENT (/v2/pipeline) ---
-        const TURSO_CONFIG = {
-            url: "https://mada-social-tsiarolucky33-a11y.aws-ap-northeast-1.turso.io",
-            authToken: "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTY1MzM1MDcsImlkIjoiMDFhMjQ5YmQtMjIwMS03NTRiLWE3MTctMGU4ZjBhODllNzQ0Iiwia2lkIjoiajlrNGdRaldLVFllUFNUcGc5c3YyaHJOaDRkekYyZTl6VWRHUUxtbzkwOCIsInJpZCI6IjcyNTFlOWIwLWRhMWItNDU3ZS04ZmUyLTJmMTQyOGIzMzYwMCJ9.DfEoNAX28EOSIavzxRM8Nu9e_rFOWt1Fs_SeClv4dUtF6SiLYhOc0LygFVJSTmK74GZCFdOrUMi8C0NJx6slAA"
-        };
-        const ADMIN_PHONE_NORMALIZED = "0385538889";
-        let tursoSchemaReady = false;
-
-        function normalizePhone(phoneStr) {
-            let clean = String(phoneStr || "").replace(/\s+/g, "").replace(/[^0-9+]/g, "");
-            if (clean.startsWith("+261")) clean = "0" + clean.slice(4);
-            else if (clean.startsWith("261") && clean.length >= 12) clean = "0" + clean.slice(3);
-            return clean;
-        }
-
-        function isAdminPhone(phoneStr) {
-            return normalizePhone(phoneStr) === ADMIN_PHONE_NORMALIZED;
-        }
-
-        function toSqlArg(val) {
-            if (val === null || val === undefined) return { type: "null", value: null };
-            if (typeof val === "number") {
-                return Number.isInteger(val)
-                    ? { type: "integer", value: String(val) }
-                    : { type: "float", value: val };
-            }
-            return { type: "text", value: String(val) };
-        }
-
-        async function executeTursoBatch(statements) {
-            const endpoint = `${TURSO_CONFIG.url.replace(/\/+$/, "")}/v2/pipeline`;
-            const requests = statements.map(stmt => ({
-                type: "execute",
-                stmt: {
-                    sql: stmt.sql,
-                    args: (stmt.args || []).map(toSqlArg)
-                }
-            }));
-            requests.push({ type: "close" });
-
-            const response = await fetch(endpoint, {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${TURSO_CONFIG.authToken}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ requests })
-            });
-
-            if (!response.ok) {
-                throw new Error(`Turso HTTP ${response.status}`);
-            }
-
-            const data = await response.json();
-            const results = [];
-            for (const item of (data.results || [])) {
-                if (item.type === "error") {
-                    throw new Error(item.error?.message || "Turso SQL error");
-                }
-                if (item.type === "ok" && item.response?.result) {
-                    const res = item.response.result;
-                    const cols = (res.cols || []).map(c => c.name);
-                    const rows = (res.rows || []).map(r => {
-                        const obj = {};
-                        cols.forEach((colName, idx) => {
-                            const cell = r[idx];
-                            if (!cell || cell.type === "null") obj[colName] = null;
-                            else if (cell.type === "integer") obj[colName] = Number(cell.value);
-                            else if (cell.type === "float") obj[colName] = Number(cell.value);
-                            else obj[colName] = cell.value;
-                        });
-                        return obj;
-                    });
-                    results.push(rows);
-                }
-            }
-            return results;
-        }
-
-        async function ensureTursoSchema() {
-            if (tursoSchemaReady) return true;
-            try {
-                await executeTursoBatch([
-                    {
-                        sql: `CREATE TABLE IF NOT EXISTS users (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            name TEXT NOT NULL,
-                            phone TEXT NOT NULL UNIQUE,
-                            display_phone TEXT NOT NULL,
-                            password TEXT NOT NULL,
-                            city TEXT NOT NULL,
-                            avatar TEXT DEFAULT '',
-                            role TEXT DEFAULT 'user',
-                            verified INTEGER DEFAULT 0
-                        )`
-                    },
-                    {
-                        sql: `CREATE TABLE IF NOT EXISTS posts (
-                            id INTEGER PRIMARY KEY,
-                            author TEXT NOT NULL,
-                            author_phone TEXT DEFAULT '',
-                            avatar TEXT DEFAULT '',
-                            location TEXT DEFAULT 'Madagasikara',
-                            time_label TEXT DEFAULT 'Vao haingana',
-                            mood TEXT DEFAULT '',
-                            bg_class TEXT DEFAULT 'none',
-                            content TEXT NOT NULL,
-                            image TEXT DEFAULT '',
-                            likes INTEGER DEFAULT 0,
-                            liked INTEGER DEFAULT 0,
-                            shares INTEGER DEFAULT 0,
-                            comments_json TEXT DEFAULT '[]'
-                        )`
-                    },
-                    {
-                        sql: `CREATE TABLE IF NOT EXISTS stories (
-                            id INTEGER PRIMARY KEY,
-                            user_name TEXT NOT NULL,
-                            avatar TEXT DEFAULT '',
-                            image TEXT DEFAULT '',
-                            caption TEXT DEFAULT ''
-                        )`
-                    },
-                    {
-                        sql: `CREATE TABLE IF NOT EXISTS messages (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            contact_name TEXT NOT NULL,
-                            sender TEXT NOT NULL,
-                            text TEXT NOT NULL,
-                            created_at INTEGER NOT NULL
-                        )`
-                    }
-                ]);
-                tursoSchemaReady = true;
-                return true;
-            } catch (err) {
-                console.warn("Turso schema fallback to LocalStorage:", err.message);
-                return false;
-            }
-        }
-
-        async function syncFromTurso() {
-            const ok = await ensureTursoSchema();
-            if (!ok) return;
-            try {
-                const [dbUsers, dbPosts, dbStories] = await executeTursoBatch([
-                    { sql: "SELECT id, name, phone, display_phone, password, city, avatar, role, verified FROM users ORDER BY id DESC" },
-                    { sql: "SELECT id, author, author_phone, avatar, location, time_label, mood, bg_class, content, image, likes, liked, shares, comments_json FROM posts ORDER BY id DESC" },
-                    { sql: "SELECT id, user_name, avatar, image, caption FROM stories ORDER BY id DESC" }
-                ]);
-
-                if (dbUsers) {
-                    registeredUsers = dbUsers.map(u => ({
-                        id: u.id,
-                        name: u.name,
-                        phone: normalizePhone(u.phone),
-                        displayPhone: u.display_phone || u.phone,
-                        password: u.password,
-                        city: u.city || "Antananarivo",
-                        avatar: u.avatar || "",
-                        role: isAdminPhone(u.phone) ? "admin" : (u.role || "user"),
-                        verified: isAdminPhone(u.phone) ? 1 : Number(u.verified || 0)
-                    }));
-                    localStorage.setItem('hitafa_users', JSON.stringify(registeredUsers));
-                }
-
-                if (dbPosts) {
-                    posts = dbPosts.map(p => {
-                        let parsedComments = [];
-                        try { parsedComments = JSON.parse(p.comments_json || "[]"); } catch (_) {}
-                        return {
-                            id: Number(p.id),
-                            author: p.author,
-                            authorPhone: p.author_phone || "",
-                            avatar: p.avatar || "",
-                            location: p.location || "Madagasikara",
-                            time: p.time_label || "Vao haingana",
-                            mood: p.mood || "",
-                            bgClass: p.bg_class || "none",
-                            content: p.content || "",
-                            image: p.image || "",
-                            likes: Math.min(5000, Math.max(0, Number(p.likes || 0))),
-                            liked: Boolean(p.liked),
-                            shares: Number(p.shares || 0),
-                            comments: Array.isArray(parsedComments) ? parsedComments : []
-                        };
-                    });
-                    saveState();
-                }
-
-                if (dbStories) {
-                    stories = dbStories.map(s => ({
-                        id: Number(s.id),
-                        user: s.user_name,
-                        avatar: s.avatar || "",
-                        image: s.image || "",
-                        caption: s.caption || ""
-                    }));
-                    saveState();
-                }
-
-                if (CURRENT_USER) {
-                    const freshMe = registeredUsers.find(u => normalizePhone(u.phone) === normalizePhone(CURRENT_USER.phone));
-                    if (freshMe) {
-                        CURRENT_USER = {
-                            ...CURRENT_USER,
-                            name: freshMe.name,
-                            city: freshMe.city,
-                            avatar: freshMe.avatar || "",
-                            role: isAdminPhone(freshMe.phone) ? "admin" : (freshMe.role || "user"),
-                            verified: isAdminPhone(freshMe.phone) ? 1 : Number(freshMe.verified || 0)
-                        };
-                        localStorage.setItem('hitafa_session', JSON.stringify(CURRENT_USER));
-                    }
-                    syncUserUI();
-                    renderStories();
-                    renderPosts();
-                    renderFriendsList();
-                    renderOnlineContacts();
-                    if (isCurrentUserAdmin()) {
-                        renderAdminAccounts();
-                        populateAdminPostSelect();
-                    }
-                }
-            } catch (err) {
-                console.warn("Turso sync error:", err.message);
-            }
-        }
-
-        async function persistUserToTurso(userObj) {
-            const ok = await ensureTursoSchema();
-            if (!ok) return;
-            try {
-                await executeTursoBatch([{
-                    sql: `INSERT INTO users (name, phone, display_phone, password, city, avatar, role, verified)
-                          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                          ON CONFLICT(phone) DO UPDATE SET
-                            name = excluded.name,
-                            city = excluded.city,
-                            avatar = excluded.avatar,
-                            role = excluded.role,
-                            verified = excluded.verified`,
-                    args: [
-                        userObj.name,
-                        normalizePhone(userObj.phone),
-                        userObj.displayPhone || userObj.phone,
-                        userObj.password,
-                        userObj.city || "Antananarivo",
-                        userObj.avatar || "",
-                        userObj.role || "user",
-                        Number(userObj.verified ? 1 : 0)
-                    ]
-                }]);
-            } catch (err) {
-                console.warn("Turso user save fallback:", err.message);
-            }
-        }
-
-        async function persistPostToTurso(postObj) {
-            const ok = await ensureTursoSchema();
-            if (!ok) return;
-            try {
-                await executeTursoBatch([{
-                    sql: `INSERT INTO posts (id, author, author_phone, avatar, location, time_label, mood, bg_class, content, image, likes, liked, shares, comments_json)
-                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                          ON CONFLICT(id) DO UPDATE SET
-                            likes = excluded.likes,
-                            liked = excluded.liked,
-                            shares = excluded.shares,
-                            comments_json = excluded.comments_json,
-                            content = excluded.content`,
-                    args: [
-                        postObj.id,
-                        postObj.author,
-                        postObj.authorPhone || "",
-                        postObj.avatar || "",
-                        postObj.location || "Madagasikara",
-                        postObj.time || "Vao haingana",
-                        postObj.mood || "",
-                        postObj.bgClass || "none",
-                        postObj.content || "",
-                        postObj.image || "",
-                        Math.min(5000, Math.max(0, Number(postObj.likes || 0))),
-                        postObj.liked ? 1 : 0,
-                        Number(postObj.shares || 0),
-                        JSON.stringify(postObj.comments || [])
-                    ]
-                }]);
-            } catch (err) {
-                console.warn("Turso post save fallback:", err.message);
-            }
-        }
-
-        async function deletePostFromTurso(postId) {
-            const ok = await ensureTursoSchema();
-            if (!ok) return;
-            try {
-                await executeTursoBatch([{ sql: "DELETE FROM posts WHERE id = ?", args: [postId] }]);
-            } catch (err) {
-                console.warn("Turso delete post fallback:", err.message);
-            }
-        }
-
-        async function persistStoryToTurso(storyObj) {
-            const ok = await ensureTursoSchema();
-            if (!ok) return;
-            try {
-                await executeTursoBatch([{
-                    sql: `INSERT OR REPLACE INTO stories (id, user_name, avatar, image, caption)
-                          VALUES (?, ?, ?, ?, ?)`,
-                    args: [storyObj.id, storyObj.user, storyObj.avatar || "", storyObj.image || "", storyObj.caption || ""]
-                }]);
-            } catch (err) {
-                console.warn("Turso story save fallback:", err.message);
-            }
-        }
-
-        async function persistMessageToTurso(contactName, sender, text) {
-            const ok = await ensureTursoSchema();
-            if (!ok) return;
-            try {
-                await executeTursoBatch([{
-                    sql: `INSERT INTO messages (contact_name, sender, text, created_at) VALUES (?, ?, ?, ?)`,
-                    args: [contactName, sender, text, Date.now()]
-                }]);
-            } catch (err) {
-                console.warn("Turso message save fallback:", err.message);
-            }
-        }
-
-        // --- AVATAR & INITIALS RENDERER (NO PRESET PHOTOS) ---
-        function getInitials(nameStr) {
-            const parts = String(nameStr || "H").trim().split(/\s+/).filter(Boolean);
-            if (parts.length === 0) return "H";
-            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-        }
-
-        function renderAvatarInto(containerEl, avatarSrc, userName, extraClass = "") {
-            if (!containerEl) return;
-            const cleanSrc = String(avatarSrc || "").trim();
-            if (cleanSrc) {
-                containerEl.innerHTML = `<img src="${escapeHTML(cleanSrc)}" alt="${escapeHTML(userName || 'Profil')}" class="w-full h-full object-cover ${extraClass}" onerror="this.parentElement.innerHTML='${escapeHTML(getInitials(userName))}'">`;
-            } else {
-                containerEl.innerHTML = `<span>${escapeHTML(getInitials(userName))}</span>`;
-            }
-        }
-
-        function getAvatarHTML(avatarSrc, userName, sizeClasses = "w-10 h-10 text-xs") {
-            const cleanSrc = String(avatarSrc || "").trim();
-            if (cleanSrc) {
-                return `<img src="${escapeHTML(cleanSrc)}" alt="${escapeHTML(userName || 'Profil')}" class="${sizeClasses} rounded-full object-cover ring-2 ring-cyan-500/30 shrink-0" onerror="this.outerHTML='<div class=\\'${sizeClasses} rounded-full bg-cyan-500/20 text-cyan-300 font-extrabold flex items-center justify-center ring-2 ring-cyan-500/30 shrink-0\\'>${escapeHTML(getInitials(userName))}</div>'">`;
-            }
-            return `<div class="${sizeClasses} rounded-full bg-cyan-500/20 text-cyan-300 font-extrabold flex items-center justify-center ring-2 ring-cyan-500/30 shrink-0">${escapeHTML(getInitials(userName))}</div>`;
-        }
-
-        function isCurrentUserAdmin() {
-            return Boolean(CURRENT_USER && (CURRENT_USER.role === "admin" || isAdminPhone(CURRENT_USER.phone)));
-        }
-
-        function isAuthorVerified(authorName, authorPhone) {
-            if (authorPhone && isAdminPhone(authorPhone)) return true;
-            const found = registeredUsers.find(u =>
-                (authorPhone && normalizePhone(u.phone) === normalizePhone(authorPhone)) ||
-                u.name.toLowerCase() === String(authorName || "").toLowerCase()
-            );
-            if (!found) return false;
-            return Boolean(found.verified) || isAdminPhone(found.phone);
-        }
-
-        // --- AUTHENTICATION & USERS STATE (NO DEMO ACCOUNT, NO DEFAULT POSTS/STORIES) ---
-        let registeredUsers = JSON.parse(localStorage.getItem('hitafa_users') || '[]');
-        let CURRENT_USER = JSON.parse(localStorage.getItem('hitafa_session') || 'null');
-
-        let regAvatarValue = "";
-        let editAvatarValue = "";
-        let postImageValue = "";
-        let storyImageValue = "";
-
-        let selectedMood = "";
-        let selectedBg = "post-bg-none";
-        let activeChatContact = null;
-
-        // Empty initial collections — ONLY real user actions create posts, stories, notifications, or chats
-        let posts = JSON.parse(localStorage.getItem('hitafa_posts_v2') || '[]');
-        let stories = JSON.parse(localStorage.getItem('hitafa_stories_v2') || '[]');
-        let notifications = JSON.parse(localStorage.getItem('hitafa_notifs_v2') || '[]');
-        let chatHistories = JSON.parse(localStorage.getItem('hitafa_chats_v2') || '{}');
-
-        function saveState() {
-            localStorage.setItem('hitafa_posts_v2', JSON.stringify(posts));
-            localStorage.setItem('hitafa_stories_v2', JSON.stringify(stories));
-            localStorage.setItem('hitafa_notifs_v2', JSON.stringify(notifications));
-            localStorage.setItem('hitafa_chats_v2', JSON.stringify(chatHistories));
-        }
-
-        function pushNotification(text) {
-            notifications.unshift({
-                id: Date.now() + Math.random(),
-                text,
-                time: "Vao haingana",
-                unread: true
-            });
-            saveState();
-            renderNotifications();
-        }
-
-        // --- AUTH TAB & PHOTO HANDLERS ---
-        function switchAuthTab(mode) {
-            hideAuthError();
-            const loginForm = document.getElementById('loginForm');
-            const registerForm = document.getElementById('registerForm');
-            const tabLoginBtn = document.getElementById('tabLoginBtn');
-            const tabRegisterBtn = document.getElementById('tabRegisterBtn');
-
-            if (mode === 'login') {
-                loginForm.classList.remove('hidden');
-                registerForm.classList.add('hidden');
-                tabLoginBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-brand text-white transition";
-                tabRegisterBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition";
-            } else {
-                loginForm.classList.add('hidden');
-                registerForm.classList.remove('hidden');
-                tabRegisterBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-brand text-white transition";
-                tabLoginBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition";
-            }
-        }
-
-        function togglePasswordVisibility(inputId, iconId) {
-            const inp = document.getElementById(inputId);
-            const icn = document.getElementById(iconId);
-            if (!inp || !icn) return;
-            if (inp.type === "password") {
-                inp.type = "text";
-                icn.className = "fa-regular fa-eye-slash";
-            } else {
-                inp.type = "password";
-                icn.className = "fa-regular fa-eye";
-            }
-        }
-
-        function showAuthError(msg) {
-            const box = document.getElementById('authErrorBox');
-            box.textContent = msg;
-            box.classList.remove('hidden');
-        }
-
-        function hideAuthError() {
-            const box = document.getElementById('authErrorBox');
-            box.textContent = "";
-            box.classList.add('hidden');
-        }
-
-        function handleRegAvatarFile(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                regAvatarValue = e.target.result || "";
-                document.getElementById('regAvatarUrl').value = "";
-                updateRegAvatarPreview();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleRegAvatarUrl(urlVal) {
-            regAvatarValue = String(urlVal || "").trim();
-            updateRegAvatarPreview();
-        }
-
-        function clearRegAvatar() {
-            regAvatarValue = "";
-            document.getElementById('regAvatarFile').value = "";
-            document.getElementById('regAvatarUrl').value = "";
-            updateRegAvatarPreview();
-        }
-
-        function updateRegAvatarPreview() {
-            const wrap = document.getElementById('regAvatarPreviewWrap');
-            const img = document.getElementById('regAvatarPreviewImg');
-            if (regAvatarValue) {
-                img.src = regAvatarValue;
-                wrap.classList.remove('hidden');
-            } else {
-                img.src = "";
-                wrap.classList.add('hidden');
-            }
-        }
-
-        function handleLogin(event) {
-            event.preventDefault();
-            hideAuthError();
-            const rawPhone = document.getElementById('loginPhone').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            const cleanPhone = normalizePhone(rawPhone);
-
-            const matchedUser = registeredUsers.find(u =>
-                normalizePhone(u.phone) === cleanPhone && u.password === password
-            );
-
-            if (!matchedUser) {
-                showAuthError("Diso ny numero finday na ny mot de passe.");
-                return;
-            }
-
-            const userIsAdmin = isAdminPhone(matchedUser.phone);
-            const isVerified = userIsAdmin ? 1 : Number(matchedUser.verified || 0);
-            matchedUser.role = userIsAdmin ? "admin" : "user";
-            matchedUser.verified = isVerified;
-            localStorage.setItem('hitafa_users', JSON.stringify(registeredUsers));
-
-            CURRENT_USER = {
-                name: matchedUser.name,
-                phone: matchedUser.displayPhone || rawPhone,
-                city: matchedUser.city,
-                avatar: matchedUser.avatar || "",
-                role: matchedUser.role,
-                verified: isVerified
-            };
-            localStorage.setItem('hitafa_session', JSON.stringify(CURRENT_USER));
-            persistUserToTurso(matchedUser);
-            enterApp();
-            showToast(`Tongasoa eto amin'ny HITAFA, ${CURRENT_USER.name}!`);
-        }
-
-        function handleRegister(event) {
-            event.preventDefault();
-            hideAuthError();
-            const name = document.getElementById('regName').value.trim();
-            const rawPhone = document.getElementById('regPhone').value.trim();
-            const password = document.getElementById('regPassword').value;
-            const city = document.getElementById('regCity').value;
-            const cleanPhone = normalizePhone(rawPhone);
-
-            if (name.length < 2) {
-                showAuthError("Soraty ny anaranao feno.");
-                return;
-            }
-            if (cleanPhone.length < 9) {
-                showAuthError("Tsy mety ny numero finday nampidirinao.");
-                return;
-            }
-            if (password.length < 4) {
-                showAuthError("Ny mot de passe dia tokony ho 4 litera na isa farafahakeliny.");
-                return;
-            }
-
-            const exists = registeredUsers.some(u => normalizePhone(u.phone) === cleanPhone);
-            if (exists) {
-                showAuthError("Efa misy kaonty mampiasa io numero finday io. Safidio ny Se connecter.");
-                return;
-            }
-
-            const userIsAdmin = isAdminPhone(cleanPhone);
-            const newUser = {
-                id: Date.now(),
-                name,
-                phone: cleanPhone,
-                displayPhone: rawPhone,
-                password,
-                city,
-                avatar: regAvatarValue || "",
-                role: userIsAdmin ? "admin" : "user",
-                verified: userIsAdmin ? 1 : 0
-            };
-
-            registeredUsers.push(newUser);
-            localStorage.setItem('hitafa_users', JSON.stringify(registeredUsers));
-            persistUserToTurso(newUser);
-
-            CURRENT_USER = {
-                name: newUser.name,
-                phone: newUser.displayPhone,
-                city: newUser.city,
-                avatar: newUser.avatar,
-                role: newUser.role,
-                verified: newUser.verified
-            };
-            localStorage.setItem('hitafa_session', JSON.stringify(CURRENT_USER));
-
-            clearRegAvatar();
-            enterApp();
-            showToast(userIsAdmin
-                ? `Kaonty Admin voaforona! Tongasoa ${CURRENT_USER.name}.`
-                : `Vita ny Inscription! Tongasoa ${CURRENT_USER.name}.`);
-        }
-
-        function handleLogout() {
-            CURRENT_USER = null;
-            localStorage.removeItem('hitafa_session');
-            closeChatPopup();
-            document.getElementById('mainAppWrapper').classList.add('hidden');
-            document.getElementById('authScreen').classList.remove('hidden');
-            document.getElementById('loginPassword').value = '';
-            showToast("Tafavoaka ianao.");
-        }
-
-        function syncUserUI() {
-            if (!CURRENT_USER) return;
-            const adminActive = isCurrentUserAdmin();
-            const verifiedActive = adminActive || Boolean(CURRENT_USER.verified);
-
-            renderAvatarInto(document.getElementById('navUserAvatarBox'), CURRENT_USER.avatar, CURRENT_USER.name);
-            document.getElementById('navUserName').textContent = CURRENT_USER.name;
-
-            renderAvatarInto(document.getElementById('sidebarUserAvatarBox'), CURRENT_USER.avatar, CURRENT_USER.name);
-            document.getElementById('sidebarUserName').textContent = CURRENT_USER.name;
-            document.getElementById('sidebarVerifiedBadge').classList.toggle('hidden', !verifiedActive);
-            document.getElementById('sidebarUserLocation').innerHTML = `<i class="fa-solid fa-location-dot text-cyan-400"></i> ${escapeHTML(CURRENT_USER.city)}, MG`;
-            document.getElementById('sidebarUserPhone').textContent = CURRENT_USER.phone || '';
-
-            renderAvatarInto(document.getElementById('addStoryUserAvatarBox'), CURRENT_USER.avatar, CURRENT_USER.name);
-            renderAvatarInto(document.getElementById('composerUserAvatarBox'), CURRENT_USER.avatar, CURRENT_USER.name);
-            document.getElementById('postContentInput').placeholder = `Inona no ao an-tsainao, ${CURRENT_USER.name}?`;
-
-            renderAvatarInto(document.getElementById('profileUserAvatarBox'), CURRENT_USER.avatar, CURRENT_USER.name);
-            document.getElementById('profileUserName').innerHTML = `${escapeHTML(CURRENT_USER.name)}${verifiedActive ? ' <i class="fa-solid fa-circle-check text-cyan-400 text-base" title="Verified"></i>' : ''}`;
-            document.getElementById('profileUserPhone').textContent = CURRENT_USER.phone || '';
-            document.getElementById('profileUserCity').textContent = `${CURRENT_USER.city}, MG`;
-            document.getElementById('profilePostsHeading').textContent = `Lahatsoratra nataon'i ${CURRENT_USER.name}`;
-
-            const navAdmin = document.getElementById('nav-admin');
-            const mobAdmin = document.getElementById('mob-admin');
-            const sidebarAdminBtn = document.getElementById('sidebarAdminBtn');
-
-            if (adminActive) {
-                navAdmin.classList.remove('hidden');
-                navAdmin.classList.add('flex');
-                mobAdmin.classList.remove('hidden');
-                mobAdmin.classList.add('flex');
-                sidebarAdminBtn.classList.remove('hidden');
-                sidebarAdminBtn.classList.add('flex');
-            } else {
-                navAdmin.classList.add('hidden');
-                navAdmin.classList.remove('flex');
-                mobAdmin.classList.add('hidden');
-                mobAdmin.classList.remove('flex');
-                sidebarAdminBtn.classList.add('hidden');
-                sidebarAdminBtn.classList.remove('flex');
-            }
-        }
-
-        function enterApp() {
-            document.getElementById('authScreen').classList.add('hidden');
-            document.getElementById('mainAppWrapper').classList.remove('hidden');
-            syncUserUI();
-            renderStories();
-            renderPosts();
-            renderFriendsList();
-            renderNotifications();
-            renderOnlineContacts();
-            if (isCurrentUserAdmin()) {
-                renderAdminAccounts();
-                populateAdminPostSelect();
-            }
-            syncFromTurso();
-        }
-
-        // --- PROFILE EDITING (USER-UPLOADED PHOTO ONLY) ---
-        function toggleEditProfileBox() {
-            if (!CURRENT_USER) return;
-            const box = document.getElementById('editProfileBox');
-            const opening = box.classList.contains('hidden');
-            if (opening) {
-                document.getElementById('editProfileNameInput').value = CURRENT_USER.name || "";
-                document.getElementById('editProfileCityInput').value = CURRENT_USER.city || "";
-                document.getElementById('editProfileAvatarFile').value = "";
-                document.getElementById('editProfileAvatarUrl').value = CURRENT_USER.avatar && !CURRENT_USER.avatar.startsWith("data:") ? CURRENT_USER.avatar : "";
-                editAvatarValue = CURRENT_USER.avatar || "";
-            }
-            box.classList.toggle('hidden');
-        }
-
-        function handleEditAvatarFile(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                editAvatarValue = e.target.result || "";
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleEditAvatarUrl(val) {
-            editAvatarValue = String(val || "").trim();
-        }
-
-        function saveProfileChanges() {
-            if (!CURRENT_USER) return;
-            const newName = document.getElementById('editProfileNameInput').value.trim() || CURRENT_USER.name;
-            const newCity = document.getElementById('editProfileCityInput').value.trim() || CURRENT_USER.city;
-
-            CURRENT_USER.name = newName;
-            CURRENT_USER.city = newCity;
-            CURRENT_USER.avatar = editAvatarValue;
-            localStorage.setItem('hitafa_session', JSON.stringify(CURRENT_USER));
-
-            const idx = registeredUsers.findIndex(u => normalizePhone(u.phone) === normalizePhone(CURRENT_USER.phone));
-            if (idx !== -1) {
-                registeredUsers[idx].name = newName;
-                registeredUsers[idx].city = newCity;
-                registeredUsers[idx].avatar = editAvatarValue;
-                localStorage.setItem('hitafa_users', JSON.stringify(registeredUsers));
-                persistUserToTurso(registeredUsers[idx]);
-            }
-
-            syncUserUI();
-            renderPosts();
-            renderFriendsList();
-            renderOnlineContacts();
-            if (isCurrentUserAdmin()) renderAdminAccounts();
-            document.getElementById('editProfileBox').classList.add('hidden');
-            showToast("Voatahiry ny Profil sy ny Photo de profil.");
-        }
-
-        // --- STORIES (EMPTY INITIALLY, CREATED ONLY BY USERS) ---
-        function renderStories() {
-            const container = document.getElementById('storiesContainer');
-            const label = document.getElementById('storiesCountLabel');
-            label.textContent = `${stories.length} stories`;
-
-            const addBtnHTML = `
-                <button onclick="openAddStoryModal()" class="relative w-24 h-36 sm:h-40 rounded-2xl overflow-hidden bg-dark-800 border border-dashed border-cyan-500/40 hover:border-cyan-400 shrink-0 flex flex-col items-center justify-center p-2 transition">
-                    <div id="addStoryUserAvatarBox" class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center bg-cyan-500/20 text-cyan-300 text-sm font-extrabold ring-2 ring-cyan-400 mb-2"></div>
-                    <span class="w-7 h-7 rounded-full bg-gradient-brand text-white flex items-center justify-center text-xs font-bold mb-1">
-                        <i class="fa-solid fa-plus"></i>
-                    </span>
-                    <span class="text-[11px] font-bold text-slate-200 text-center leading-tight">Hampiditra Story</span>
-                </button>
-            `;
-
-            const storyCardsHTML = stories.map(st => {
-                const hasImg = Boolean(st.image && st.image.trim());
-                return `
-                    <div onclick="openStoryViewer(${st.id})" class="relative w-24 h-36 sm:h-40 rounded-2xl overflow-hidden bg-dark-800 border border-cyan-400/40 shrink-0 cursor-pointer transition flex flex-col justify-between p-2">
-                        ${hasImg
-                            ? `<img src="${escapeHTML(st.image)}" alt="${escapeHTML(st.user)}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">`
-                            : `<div class="absolute inset-0 bg-gradient-header"></div>`
-                        }
-                        <div class="relative z-10 flex items-center gap-1.5">
-                            ${getAvatarHTML(st.avatar, st.user, "w-7 h-7 text-[10px]")}
-                        </div>
-                        <div class="relative z-10 bg-dark-950/75 rounded-lg px-1.5 py-1">
-                            <p class="text-[10px] font-bold text-white truncate">${escapeHTML(st.user)}</p>
-                            ${st.caption ? `<p class="text-[9px] text-slate-300 truncate">${escapeHTML(st.caption)}</p>` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            container.innerHTML = addBtnHTML + storyCardsHTML;
-            if (CURRENT_USER) {
-                renderAvatarInto(document.getElementById('addStoryUserAvatarBox'), CURRENT_USER.avatar, CURRENT_USER.name);
-            }
-        }
-
-        function openAddStoryModal() {
-            storyImageValue = "";
-            document.getElementById('newStoryFile').value = "";
-            document.getElementById('newStoryImgUrl').value = "";
-            document.getElementById('newStoryCaption').value = "";
-            const modal = document.getElementById('addStoryModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeAddStoryModal() {
-            const modal = document.getElementById('addStoryModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function handleStoryImageFile(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                storyImageValue = e.target.result || "";
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleStoryImageUrl(val) {
-            storyImageValue = String(val || "").trim();
-        }
-
-        function submitNewStory() {
-            if (!CURRENT_USER) return;
-            const caption = document.getElementById('newStoryCaption').value.trim();
-            if (!storyImageValue && !caption) {
-                showToast("Ampidiro sary na hafatra fohy ho an'ny Story.");
-                return;
-            }
-
-            const newStory = {
-                id: Date.now(),
-                user: CURRENT_USER.name,
-                avatar: CURRENT_USER.avatar || "",
-                image: storyImageValue || "",
-                caption
-            };
-            stories.unshift(newStory);
-            saveState();
-            persistStoryToTurso(newStory);
-            renderStories();
-            closeAddStoryModal();
-            pushNotification(`Nampiditra Story ianao (${newStory.caption || 'Sary'}).`);
-            showToast("Nampidirina ny Story-nao.");
-        }
-
-        function openStoryViewer(storyId) {
-            const st = stories.find(s => Number(s.id) === Number(storyId));
-            if (!st) return;
-            renderAvatarInto(document.getElementById('storyViewerAvatarBox'), st.avatar, st.user);
-            document.getElementById('storyViewerUser').textContent = st.user;
-
-            const imgEl = document.getElementById('storyViewerImg');
-            const textOnlyEl = document.getElementById('storyViewerTextOnly');
-
-            if (st.image) {
-                imgEl.src = st.image;
-                imgEl.classList.remove('hidden');
-                textOnlyEl.classList.add('hidden');
-            } else {
-                imgEl.src = "";
-                imgEl.classList.add('hidden');
-                textOnlyEl.textContent = st.caption || "Story";
-                textOnlyEl.classList.remove('hidden');
-            }
-
-            document.getElementById('storyViewerCaptionWrap').textContent = st.caption || "";
-            const modal = document.getElementById('storyViewerModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeStoryViewer() {
-            const modal = document.getElementById('storyViewerModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // --- POST COMPOSER & NEWS FEED (EMPTY INITIALLY, ONLY USER POSTS) ---
-        function toggleImageInput() {
-            document.getElementById('imageInputRow').classList.toggle('hidden');
-        }
-
-        function handlePostImageFile(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                postImageValue = e.target.result || "";
-                document.getElementById('postImageUrlInput').value = "";
-                updatePostImagePreview();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handlePostImageUrl(val) {
-            postImageValue = String(val || "").trim();
-            updatePostImagePreview();
-        }
-
-        function updatePostImagePreview() {
-            const box = document.getElementById('postImagePreviewBox');
-            const img = document.getElementById('postImagePreviewImg');
-            if (postImageValue) {
-                img.src = postImageValue;
-                box.classList.remove('hidden');
-            } else {
-                img.src = "";
-                box.classList.add('hidden');
-            }
-        }
-
-        function clearPostImage() {
-            postImageValue = "";
-            document.getElementById('postImageFileInput').value = "";
-            document.getElementById('postImageUrlInput').value = "";
-            updatePostImagePreview();
-        }
-
-        function toggleMoodPicker() {
-            document.getElementById('moodPickerRow').classList.toggle('hidden');
-        }
-
-        function selectMood(mood) {
-            selectedMood = mood;
-            document.getElementById('selectedMoodText').textContent = mood;
-            document.getElementById('selectedMoodBadge').classList.remove('hidden');
-            document.getElementById('moodPickerRow').classList.add('hidden');
-        }
-
-        function clearMood() {
-            selectedMood = "";
-            document.getElementById('selectedMoodBadge').classList.add('hidden');
-        }
-
-        function toggleBgSelector() {
-            document.getElementById('bgSelectorRow').classList.toggle('hidden');
-        }
-
-        function setPostBg(bgClass) {
-            selectedBg = bgClass;
-            const textarea = document.getElementById('postContentInput');
-            textarea.className = "w-full bg-dark-800/80 border border-slate-700/70 focus:border-cyan-400 rounded-xl p-3 text-sm text-slate-100 placeholder-slate-400 outline-none resize-none transition";
-            if (bgClass !== "post-bg-none") {
-                textarea.classList.add(bgClass);
-            }
-        }
-
-        function createNewPost() {
-            if (!CURRENT_USER) return;
-            const text = document.getElementById('postContentInput').value.trim();
-            if (!text && !postImageValue) {
-                showToast("Soraty aloha izay tianao havoaka na ampifidiro sary.");
-                return;
-            }
-
-            const newPost = {
-                id: Date.now(),
-                author: CURRENT_USER.name,
-                authorPhone: CURRENT_USER.phone || "",
-                avatar: CURRENT_USER.avatar || "",
-                location: CURRENT_USER.city || "Madagasikara",
-                time: "Vao haingana",
-                mood: selectedMood,
-                bgClass: postImageValue ? "post-bg-none" : selectedBg,
-                content: text,
-                image: postImageValue || "",
-                likes: 0,
-                liked: false,
-                shares: 0,
-                comments: []
-            };
-
-            posts.unshift(newPost);
-            saveState();
-            persistPostToTurso(newPost);
-
-            document.getElementById('postContentInput').value = "";
-            setPostBg("post-bg-none");
-            clearMood();
-            clearPostImage();
-            document.getElementById('imageInputRow').classList.add('hidden');
-            document.getElementById('bgSelectorRow').classList.add('hidden');
-
-            renderPosts();
-            if (isCurrentUserAdmin()) populateAdminPostSelect();
-            pushNotification("Navoaka ny lahatsoratrao tao amin'ny HITAFA.");
-            showToast("Navoaka soa aman-tsara ny lahatsoratra.");
-        }
-
-        function createPostHTML(post) {
-            const hasBg = post.bgClass && post.bgClass !== "post-bg-none";
-            const verifiedBadge = isAuthorVerified(post.author, post.authorPhone)
-                ? `<i class="fa-solid fa-circle-check text-cyan-400 text-xs" title="Verified"></i>`
-                : '';
-            const likeBtnClass = post.liked
-                ? "text-cyan-400 bg-cyan-500/15 font-bold"
-                : "text-slate-400 hover:bg-dark-800 hover:text-slate-200";
-            const likeIcon = post.liked ? "fa-solid fa-thumbs-up text-cyan-400" : "fa-regular fa-thumbs-up";
-
-            const canDelete = CURRENT_USER && (
-                isCurrentUserAdmin() ||
-                (post.authorPhone && normalizePhone(post.authorPhone) === normalizePhone(CURRENT_USER.phone)) ||
-                post.author === CURRENT_USER.name
-            );
-
-            const commentsHTML = (post.comments || []).map(c => `
-                <div class="bg-dark-800/70 rounded-xl px-3 py-2 text-xs">
-                    <span class="font-bold text-cyan-400">${escapeHTML(c.author)}:</span>
-                    <span class="text-slate-200 ml-1">${escapeHTML(c.text)}</span>
-                </div>
-            `).join('');
-
-            return `
-                <article class="bg-dark-900 border border-slate-800/80 rounded-2xl overflow-hidden shadow-lg">
-                    <div class="p-4 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-3 min-w-0">
-                            ${getAvatarHTML(post.avatar, post.author, "w-10 h-10 text-xs")}
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <h3 class="text-sm font-bold text-slate-100 truncate inline-flex items-center gap-1">${escapeHTML(post.author)} ${verifiedBadge}</h3>
-                                    ${post.mood ? `<span class="text-xs text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full font-medium">${escapeHTML(post.mood)}</span>` : ''}
-                                </div>
-                                <p class="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5 truncate">
-                                    <span>${escapeHTML(post.time || 'Vao haingana')}</span>
-                                    <span>•</span>
-                                    <span>${escapeHTML(post.location || 'Madagasikara')}</span>
-                                </p>
-                            </div>
-                        </div>
-                        ${canDelete ? `
-                            <button onclick="deletePost(${post.id})" class="p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 transition shrink-0" title="Fafao">
-                                <i class="fa-regular fa-trash-can text-sm"></i>
-                            </button>
-                        ` : ''}
-                    </div>
-
-                    ${post.content ? `
-                        <div class="px-4 pb-3">
-                            <p class="${hasBg ? post.bgClass : 'text-sm text-slate-200 whitespace-pre-line'}">${escapeHTML(post.content)}</p>
-                        </div>
-                    ` : ''}
-
-                    ${post.image ? `
-                        <div class="bg-dark-950 border-y border-slate-800/60">
-                            <img src="${escapeHTML(post.image)}" alt="Sary" class="w-full max-h-[480px] object-cover" onerror="this.parentElement.remove()">
-                        </div>
-                    ` : ''}
-
-                    <div class="px-4 py-2.5 flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/60">
-                        <span id="like-count-${post.id}" class="font-semibold text-cyan-400">${Number(post.likes || 0).toLocaleString()} reactions</span>
-                        <div class="flex items-center gap-3">
-                            <span>${(post.comments || []).length} hevitra</span>
-                            <span>${Number(post.shares || 0)} fizarana</span>
-                        </div>
-                    </div>
-
-                    <div class="px-2 py-1.5 grid grid-cols-3 gap-1 border-b border-slate-800/60">
-                        <button onclick="toggleLike(${post.id})" class="py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition ${likeBtnClass}">
-                            <i class="${likeIcon}"></i>
-                            <span>Tiako</span>
-                        </button>
-                        <button onclick="focusComment(${post.id})" class="py-2 rounded-xl text-xs font-semibold text-slate-400 hover:bg-dark-800 hover:text-slate-200 flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-regular fa-comment"></i>
-                            <span>Hevitra</span>
-                        </button>
-                        <button onclick="sharePost(${post.id})" class="py-2 rounded-xl text-xs font-semibold text-slate-400 hover:bg-dark-800 hover:text-slate-200 flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-share"></i>
-                            <span>Zarao</span>
-                        </button>
-                    </div>
-
-                    <div class="p-3.5 space-y-2.5 bg-dark-950/30">
-                        <div id="comments-list-${post.id}" class="space-y-1.5">${commentsHTML}</div>
-                        <form onsubmit="addComment(event, ${post.id})" class="flex items-center gap-2">
-                            <input
-                                type="text"
-                                id="comment-input-${post.id}"
-                                placeholder="Hanoratra hevitra..."
-                                class="flex-1 bg-dark-800 border border-slate-700/70 focus:border-cyan-400 rounded-full py-1.5 px-3.5 text-xs text-slate-100 placeholder-slate-400 outline-none transition"
-                            >
-                            <button type="submit" class="px-3 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-dark-950 text-xs font-bold transition">
-                                Alefa
-                            </button>
-                        </form>
-                    </div>
-                </article>
-            `;
-        }
-
-        function renderPosts(filterQuery = "") {
-            const container = document.getElementById('postsFeedContainer');
-            const profileContainer = document.getElementById('profilePostsContainer');
-            const q = String(filterQuery || "").trim().toLowerCase();
-
-            const filtered = posts.filter(p => {
-                if (!q) return true;
-                return (
-                    String(p.author || "").toLowerCase().includes(q) ||
-                    String(p.content || "").toLowerCase().includes(q) ||
-                    String(p.location || "").toLowerCase().includes(q)
-                );
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-dark-900 border border-slate-800/80 rounded-2xl p-8 text-center shadow-lg">
-                        <p class="text-sm font-semibold text-slate-300">Tsy mbola misy publication eto.</p>
-                        <p class="text-xs text-slate-500 mt-1">Ampiasao ny boaty eo ambony mba hamoahana ny lahatsoratra voalohany.</p>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = filtered.map(createPostHTML).join('');
-            }
-
-            if (CURRENT_USER && profileContainer) {
-                const mine = posts.filter(p =>
-                    (p.authorPhone && normalizePhone(p.authorPhone) === normalizePhone(CURRENT_USER.phone)) ||
-                    p.author === CURRENT_USER.name
-                );
-                profileContainer.innerHTML = mine.length > 0
-                    ? mine.map(createPostHTML).join('')
-                    : `<p class="text-xs text-slate-500 py-4">Tsy mbola namoaka lahatsoratra ianao.</p>`;
-            }
-        }
-
-        function toggleLike(postId) {
-            const post = posts.find(p => Number(p.id) === Number(postId));
-            if (!post) return;
-            post.liked = !post.liked;
-            post.likes = Math.min(5000, Math.max(0, Number(post.likes || 0) + (post.liked ? 1 : -1)));
-            saveState();
-            persistPostToTurso(post);
-            renderPosts(document.getElementById('globalSearchInput')?.value || "");
-            if (isCurrentUserAdmin()) populateAdminPostSelect();
-        }
-
-        function focusComment(postId) {
-            const input = document.getElementById(`comment-input-${postId}`);
-            if (input) input.focus();
-        }
-
-        function addComment(event, postId) {
-            event.preventDefault();
-            if (!CURRENT_USER) return;
-            const input = document.getElementById(`comment-input-${postId}`);
-            const text = input.value.trim();
-            if (!text) return;
-
-            const post = posts.find(p => Number(p.id) === Number(postId));
-            if (!post) return;
-
-            post.comments = post.comments || [];
-            post.comments.push({
-                author: CURRENT_USER.name,
-                text
-            });
-
-            saveState();
-            persistPostToTurso(post);
-            renderPosts(document.getElementById('globalSearchInput')?.value || "");
-            pushNotification(`Nanoratra hevitra tao amin'ny lahatsoratr'i ${post.author} ianao.`);
-            showToast("Voaray ny hevitra.");
-        }
-
-        function sharePost(postId) {
-            const post = posts.find(p => Number(p.id) === Number(postId));
-            if (post) {
-                post.shares = Number(post.shares || 0) + 1;
-                saveState();
-                persistPostToTurso(post);
-                renderPosts(document.getElementById('globalSearchInput')?.value || "");
-            }
-            showToast("Nozaraina ny lahatsoratra.");
-        }
-
-        function deletePost(postId) {
-            posts = posts.filter(p => Number(p.id) !== Number(postId));
-            saveState();
-            deletePostFromTurso(postId);
-            renderPosts(document.getElementById('globalSearchInput')?.value || "");
-            if (isCurrentUserAdmin()) populateAdminPostSelect();
-            showToast("Voafafa ny lahatsoratra.");
-        }
-
-        // --- FRIENDS & ONLINE CONTACTS (FROM REGISTERED USERS ONLY) ---
-        function renderFriendsList() {
-            const listEl = document.getElementById('friendsAccountsList');
-            if (!listEl) return;
-            const others = registeredUsers.filter(u => !CURRENT_USER || normalizePhone(u.phone) !== normalizePhone(CURRENT_USER.phone));
-            if (others.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-500 py-4">Tsy mbola misy mpampiasa hafa voasoratra anarana ankoatra anao.</p>`;
-                return;
-            }
-            listEl.innerHTML = others.map(u => {
-                const ver = isAdminPhone(u.phone) || Boolean(u.verified);
-                return `
-                    <div class="bg-dark-800/80 border border-slate-700/70 rounded-xl p-3 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            ${getAvatarHTML(u.avatar, u.name, "w-10 h-10 text-xs")}
-                            <div class="min-w-0">
-                                <p class="text-sm font-bold text-white truncate inline-flex items-center gap-1">
-                                    ${escapeHTML(u.name)}
-                                    ${ver ? `<i class="fa-solid fa-circle-check text-cyan-400 text-xs"></i>` : ''}
-                                </p>
-                                <p class="text-xs text-slate-400 truncate">${escapeHTML(u.city || 'Madagasikara')}</p>
-                            </div>
-                        </div>
-                        <button onclick="openChatPopup('${escapeHTML(u.name)}')" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-dark-950 text-xs font-bold transition shrink-0">
-                            Hafatra
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderOnlineContacts() {
-            const listEl = document.getElementById('onlineContactsList');
-            if (!listEl) return;
-            const others = registeredUsers.filter(u => !CURRENT_USER || normalizePhone(u.phone) !== normalizePhone(CURRENT_USER.phone));
-            if (others.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-500">Tsy mbola misy mpampiasa hafa.</p>`;
-                return;
-            }
-            listEl.innerHTML = others.map(u => {
-                const ver = isAdminPhone(u.phone) || Boolean(u.verified);
-                return `
-                    <button onclick="openChatPopup('${escapeHTML(u.name)}')" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-dark-800 text-left transition">
-                        <div class="relative shrink-0">
-                            ${getAvatarHTML(u.avatar, u.name, "w-9 h-9 text-xs")}
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-dark-900 absolute bottom-0 right-0"></span>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-200 truncate inline-flex items-center gap-1">
-                            ${escapeHTML(u.name)}
-                            ${ver ? `<i class="fa-solid fa-circle-check text-cyan-400 text-[11px]"></i>` : ''}
-                        </span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        // --- NOTIFICATIONS ---
-        function renderNotifications() {
-            const badge = document.getElementById('notifBadge');
-            const listEl = document.getElementById('notificationsList');
-            badge.textContent = String(notifications.length);
-            if (!listEl) return;
-
-            if (notifications.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-500 py-4">Tsy misy fampandrenesana vaovao.</p>`;
-                return;
-            }
-
-            listEl.innerHTML = notifications.map(n => `
-                <div class="p-3 rounded-xl bg-dark-800/80 border border-slate-700/70 flex items-center justify-between gap-2">
-                    <span class="text-xs text-slate-200">${escapeHTML(n.text)}</span>
-                    <span class="text-[10px] text-slate-400 shrink-0">${escapeHTML(n.time)}</span>
-                </div>
-            `).join('');
-        }
-
-        function clearNotifications() {
-            notifications = [];
-            saveState();
-            renderNotifications();
-        }
-
-        // --- CHAT POPUP ---
-        function openChatPopup(contactName) {
-            activeChatContact = contactName;
-            document.getElementById('chatContactName').textContent = contactName;
-            if (!chatHistories[contactName]) {
-                chatHistories[contactName] = [];
-            }
-            const popup = document.getElementById('chatPopup');
-            popup.classList.remove('hidden');
-            popup.classList.add('flex');
-            renderChatMessages();
-        }
-
-        function closeChatPopup() {
-            const popup = document.getElementById('chatPopup');
-            popup.classList.add('hidden');
-            popup.classList.remove('flex');
-        }
-
-        function renderChatMessages() {
-            const box = document.getElementById('chatMessagesBox');
-            const list = chatHistories[activeChatContact] || [];
-            if (list.length === 0) {
-                box.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Alefaso ny hafatra voalohany.</p>`;
-                return;
-            }
-            box.innerHTML = list.map(m => `
-                <div class="flex ${m.sender === 'me' ? 'justify-end' : 'justify-start'}">
-                    <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs ${m.sender === 'me' ? 'bg-gradient-brand text-white' : 'bg-dark-800 text-slate-200'}">
-                        ${escapeHTML(m.text)}
-                    </div>
-                </div>
-            `).join('');
-            box.scrollTop = box.scrollHeight;
-        }
-
-        function sendChatMessage(event) {
-            event.preventDefault();
-            const input = document.getElementById('chatInput');
-            const text = input.value.trim();
-            if (!text || !activeChatContact) return;
-
-            if (!chatHistories[activeChatContact]) chatHistories[activeChatContact] = [];
-            chatHistories[activeChatContact].push({ sender: 'me', text });
-            input.value = '';
-            saveState();
-            persistMessageToTurso(activeChatContact, 'me', text);
-            renderChatMessages();
-        }
-
-        // --- MULTI-VIEW NAVIGATION ---
-        function switchView(viewName) {
-            if (viewName === 'admin' && !isCurrentUserAdmin()) {
-                showToast("Natokana ho an'ny Admin (0385538889) ihany io pejy io.");
-                return;
-            }
-            const views = ['feed', 'friends', 'notifications', 'profile', 'admin'];
-            views.forEach(v => {
-                document.getElementById(`view-${v}`).classList.add('hidden');
-            });
-            document.getElementById(`view-${viewName}`).classList.remove('hidden');
-
-            document.querySelectorAll('.nav-tab').forEach(btn => {
-                btn.classList.remove('text-cyan-400', 'bg-cyan-500/10');
-                if (!btn.id.includes('admin')) {
-                    btn.classList.add('text-slate-400');
-                }
-                const ind = btn.querySelector('.nav-indicator');
-                if (ind) ind.classList.add('hidden');
-            });
-
-            const activeNav = document.getElementById(`nav-${viewName}`);
-            if (activeNav) {
-                activeNav.classList.remove('text-slate-400');
-                activeNav.classList.add('text-cyan-400', 'bg-cyan-500/10');
-                const ind = activeNav.querySelector('.nav-indicator');
-                if (ind) ind.classList.remove('hidden');
-            }
-
-            if (viewName === 'profile') {
-                renderPosts(document.getElementById('globalSearchInput')?.value || "");
-            } else if (viewName === 'friends') {
-                renderFriendsList();
-            } else if (viewName === 'admin' && isCurrentUserAdmin()) {
-                renderAdminAccounts();
-                populateAdminPostSelect();
-            }
-        }
-
-        // --- ADMIN DASHBOARD FUNCTIONS (0385538889) ---
-        async function refreshAdminFromTurso() {
-            await syncFromTurso();
-            renderAdminAccounts();
-            populateAdminPostSelect();
-            showToast("Voavaky ny angona avy ao amin'ny Turso DB.");
-        }
-
-        function renderAdminAccounts() {
-            if (!isCurrentUserAdmin()) return;
-            const listEl = document.getElementById('adminAccountsList');
-            const countBadge = document.getElementById('adminUserCountBadge');
-            const q = (document.getElementById('adminAccountSearchInput')?.value || '').trim().toLowerCase();
-
-            const matches = registeredUsers.filter(u => {
-                if (!q) return true;
-                return (
-                    String(u.name || '').toLowerCase().includes(q) ||
-                    String(u.phone || '').toLowerCase().includes(q) ||
-                    String(u.displayPhone || '').toLowerCase().includes(q) ||
-                    String(u.city || '').toLowerCase().includes(q)
-                );
-            });
-
-            countBadge.textContent = `${matches.length} / ${registeredUsers.length} kaonty`;
-
-            if (matches.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6 bg-dark-800/50 rounded-xl border border-slate-800">Tsy misy kaonty hita.</p>`;
-                return;
-            }
-
-            listEl.innerHTML = matches.map(u => {
-                const userRoleAdmin = isAdminPhone(u.phone) || u.role === "admin";
-                const isVer = userRoleAdmin || Boolean(u.verified);
-                return `
-                    <div class="bg-dark-800/80 border border-slate-700/70 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            ${getAvatarHTML(u.avatar, u.name, "w-11 h-11 text-xs")}
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <p class="text-sm font-bold text-white truncate">${escapeHTML(u.name)}</p>
-                                    ${isVer ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40"><i class="fa-solid fa-circle-check"></i> Verified</span>` : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-300">Tsotra</span>`}
-                                    ${userRoleAdmin ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">Admin</span>` : ''}
-                                </div>
-                                <p class="text-xs text-cyan-400 font-mono mt-0.5">${escapeHTML(u.displayPhone || u.phone)} • <span class="font-sans text-slate-400">${escapeHTML(u.city || 'Madagasikara')}</span></p>
-                            </div>
-                        </div>
-                        <button
-                            type="button"
-                            onclick="toggleAccountVerified('${escapeHTML(u.phone)}')"
-                            class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 ${
-                                isVer
-                                ? 'bg-cyan-500/20 hover:bg-rose-500/20 text-cyan-300 hover:text-rose-300 border border-cyan-400/40 hover:border-rose-400/40'
-                                : 'bg-dark-900 hover:bg-cyan-500 text-slate-200 hover:text-dark-950 border border-slate-600 hover:border-cyan-400'
-                            }"
-                        >
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>${isVer ? 'Verified (Esory)' : 'Coche Verified'}</span>
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function toggleAccountVerified(phoneKey) {
-            if (!isCurrentUserAdmin()) return;
-            const normKey = normalizePhone(phoneKey);
-            const target = registeredUsers.find(u => normalizePhone(u.phone) === normKey);
-            if (!target) return;
-
-            if (isAdminPhone(target.phone)) {
-                target.verified = 1;
-                target.role = "admin";
-            } else {
-                target.verified = target.verified ? 0 : 1;
-            }
-
-            localStorage.setItem('hitafa_users', JSON.stringify(registeredUsers));
-            persistUserToTurso(target);
-
-            if (CURRENT_USER && normalizePhone(CURRENT_USER.phone) === normKey) {
-                CURRENT_USER.verified = target.verified;
-                localStorage.setItem('hitafa_session', JSON.stringify(CURRENT_USER));
-                syncUserUI();
-            }
-
-            renderAdminAccounts();
-            renderPosts(document.getElementById('globalSearchInput')?.value || "");
-            renderFriendsList();
-            renderOnlineContacts();
-            showToast(target.verified ? `Nomena badge Verified i ${target.name}.` : `Nesorina ny badge Verified an'i ${target.name}.`);
-        }
-
-        function populateAdminPostSelect() {
-            if (!isCurrentUserAdmin()) return;
-            const select = document.getElementById('adminPostSelect');
-            const notice = document.getElementById('adminNoPostsNotice');
-            const controls = document.getElementById('adminReactionControls');
-            if (!select || !notice || !controls) return;
-
-            if (posts.length === 0) {
-                notice.classList.remove('hidden');
-                controls.classList.add('hidden');
-                return;
-            }
-
-            notice.classList.add('hidden');
-            controls.classList.remove('hidden');
-
-            const prevVal = select.value;
-            select.innerHTML = posts.map(p => {
-                const snippet = (p.content || 'Sary / Lahatsoratra').slice(0, 42);
-                return `<option value="${p.id}">#${p.id} • ${escapeHTML(p.author)} (${Number(p.likes || 0)} reactions) — ${escapeHTML(snippet)}</option>`;
-            }).join('');
-
-            if (prevVal && posts.some(p => String(p.id) === String(prevVal))) {
-                select.value = prevVal;
-            }
-            syncAdminReactionInputs();
-        }
-
-        function syncAdminReactionInputs() {
-            const select = document.getElementById('adminPostSelect');
-            const post = posts.find(p => String(p.id) === String(select?.value));
-            const val = post ? Math.min(5000, Math.max(0, Number(post.likes || 0))) : 0;
-            document.getElementById('adminReactionNumberInput').value = val;
-            document.getElementById('adminReactionSlider').value = val;
-            document.getElementById('adminReactionPreviewLabel').textContent = `${val.toLocaleString()} reactions`;
-        }
-
-        function syncAdminSliderFromNumber(val) {
-            const clamped = Math.min(5000, Math.max(0, Number(val) || 0));
-            document.getElementById('adminReactionSlider').value = clamped;
-            document.getElementById('adminReactionPreviewLabel').textContent = `${clamped.toLocaleString()} reactions`;
-        }
-
-        function syncAdminNumberFromSlider(val) {
-            const clamped = Math.min(5000, Math.max(0, Number(val) || 0));
-            document.getElementById('adminReactionNumberInput').value = clamped;
-            document.getElementById('adminReactionPreviewLabel').textContent = `${clamped.toLocaleString()} reactions`;
-        }
-
-        function setAdminReactionPreset(val) {
-            const clamped = Math.min(5000, Math.max(0, Number(val) || 0));
-            document.getElementById('adminReactionNumberInput').value = clamped;
-            document.getElementById('adminReactionSlider').value = clamped;
-            document.getElementById('adminReactionPreviewLabel').textContent = `${clamped.toLocaleString()} reactions`;
-        }
-
-        function applyAdminReactionBoost() {
-            if (!isCurrentUserAdmin()) return;
-            const postId = Number(document.getElementById('adminPostSelect').value);
-            const rawNum = Number(document.getElementById('adminReactionNumberInput').value);
-            const targetLikes = Math.min(5000, Math.max(0, isNaN(rawNum) ? 0 : Math.round(rawNum)));
-
-            document.getElementById('adminReactionNumberInput').value = targetLikes;
-            document.getElementById('adminReactionSlider').value = targetLikes;
-            document.getElementById('adminReactionPreviewLabel').textContent = `${targetLikes.toLocaleString()} reactions`;
-
-            const post = posts.find(p => Number(p.id) === postId);
-            if (!post) return;
-
-            post.likes = targetLikes;
-            saveState();
-            persistPostToTurso(post);
-            renderPosts(document.getElementById('globalSearchInput')?.value || "");
-            populateAdminPostSelect();
-            showToast(`Voapetraka ho ${targetLikes.toLocaleString()} reactions ny lahatsoratra.`);
-        }
-
-        // --- DRAWERS, SEARCH, TOAST & ESCAPE ---
-        function toggleMobileDrawer(side) {
-            const backdrop = document.getElementById('drawerBackdrop');
-            const left = document.getElementById('leftSidebar');
-            const right = document.getElementById('rightSidebar');
-
-            if (side === 'left') {
-                const isOpen = !left.classList.contains('-translate-x-full');
-                closeDrawers();
-                if (!isOpen) {
-                    left.classList.remove('-translate-x-full');
-                    backdrop.classList.remove('hidden');
-                }
-            } else {
-                const isOpen = !right.classList.contains('translate-x-full');
-                closeDrawers();
-                if (!isOpen) {
-                    right.classList.remove('translate-x-full');
-                    backdrop.classList.remove('hidden');
-                }
-            }
-        }
-
-        function closeDrawers() {
-            document.getElementById('drawerBackdrop').classList.add('hidden');
-            document.getElementById('leftSidebar').classList.add('-translate-x-full');
-            document.getElementById('rightSidebar').classList.add('translate-x-full');
-        }
-
-        function handleGlobalSearch(query) {
-            switchView('feed');
-            renderPosts(query);
-        }
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const el = document.getElementById('toastBanner');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.add('hidden');
-            }, 3000);
-        }
-
-        function escapeHTML(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        }
-
-        // --- INITIALIZATION ---
-        (async function initHitafa() {
-            await syncFromTurso();
-            if (CURRENT_USER) {
-                enterApp();
-            } else {
-                document.getElementById('authScreen').classList.remove('hidden');
-                document.getElementById('mainAppWrapper').classList.add('hidden');
-            }
-        })();
-    </script>
-</body>
-</html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HITAFA — Tambajotra Sosialy Malagasy</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-elevated: #0d1424;
+      --bg-card: #111a2e;
+      --bg-input: #090f1d;
+      --bg-hover: #17233d;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(0, 240, 255, 0.35);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #00f0ff;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --red: #ef4444;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      background-color: var(--bg-elevated);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    button:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.15);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 600;
+      width: 100%;
+      height: 60px;
+      padding: 0 12px;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
+
+    .brand span.accent {
+      color: var(--blue);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 0;
+      max-width: 340px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      background-color: var(--bg-elevated);
+      font-size: 0.88rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .icon-btn.active {
+      background-color: rgba(0, 240, 255, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .icon-btn.admin-pill {
+      background-color: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
+    }
+
+    .icon-btn.logout-btn {
+      background-color: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .badge-count {
+      background-color: var(--cyan);
+      color: #041019;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Status strip */
+    .db-strip {
+      width: 100%;
+      padding: 5px 14px;
+      background-color: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .db-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+      background-color: var(--green);
+    }
+
+    .db-dot.local {
+      background-color: var(--gold);
+    }
+
+    /* Main Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 12px 92px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .app-shell {
+        grid-template-columns: 260px minmax(0, 1fr) 280px;
+        padding-bottom: 36px;
+      }
+    }
+
+    /* Cards & Panels */
+    .card {
+      width: 100%;
+      min-width: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Avatars */
+    .avatar-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(59, 130, 246, 0.28));
+      border: 1.5px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--cyan);
+    }
+
+    .avatar-box.sm {
+      width: 36px;
+      height: 36px;
+      font-size: 0.82rem;
+    }
+
+    .avatar-box.lg {
+      width: 72px;
+      height: 72px;
+      font-size: 1.45rem;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Verified Coche */
+    .verified-coche {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--cyan);
+      color: #041019;
+      font-size: 0.72rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      vertical-align: middle;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.55);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00b8d4, #2563eb);
+      border: none;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-success {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .btn-gold {
+      background-color: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+    }
+
+    .btn-danger {
+      background-color: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Auth Screen */
+    .auth-wrapper {
+      width: 100%;
+      max-width: 440px;
+      margin: 28px auto;
+      padding: 0 14px 40px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab.active {
+      background-color: rgba(0, 240, 255, 0.15);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      background-color: var(--bg-input);
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap input {
+      padding-right: 68px;
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 6px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+    }
+
+    .error-msg {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.84rem;
+    }
+
+    /* Side Nav & Lists */
+    .side-menu-item {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .side-menu-item.active {
+      border-color: var(--cyan);
+      background-color: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+    }
+
+    .side-menu-item.admin-special {
+      border-color: rgba(245, 158, 11, 0.55);
+      background-color: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .user-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .user-texts {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .user-name-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Composer & Posts */
+    .composer textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      padding: 10px 12px;
+      background-color: var(--bg-input);
+      margin-bottom: 10px;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .post-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .post-body {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .post-image {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .post-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 2px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .post-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .post-action-btn {
+      padding: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: var(--bg-elevated);
+    }
+
+    .post-action-btn.liked {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background-color: rgba(0, 240, 255, 0.12);
+    }
+
+    .comments-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comment-item {
+      padding: 7px 10px;
+      background-color: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+    }
+
+    /* Admin Panel */
+    .admin-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 1
